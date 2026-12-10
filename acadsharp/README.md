@@ -20,23 +20,14 @@ against.
 
 ## Downloads
 
-Five archives, published as [`acadsharp-3.7.1-viprs.1`](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.1).
-The Linux builds of the current tree are newer than this table, see below.
-Check the digest before you unpack one: `shasum -a 256 <file>`, or `sha256sum`
-on Linux. `tests/test_release_workflow.py` holds the two halves together, so a
-download link with no digest beside it fails, and so does a digest with nothing
-saying what it hashed.
-
-**The mac archive for `acadsharp-3.7.1-viprs.3` is not cut yet.** The four Linux
-archives are on [the viprs.3 release](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.3),
-with their digests on that page, and those are a build of the tree you are
-reading, so take those. The table below is still `viprs.1` because it lists
-all five targets from one release, and it moves to `viprs.3` once the mac
-archive is up (#183). Until then its Linux rows are a build of an older shim,
-which flattens a drawing differently from the source beside them. `viprs.2`
-was a revision of this tree that was never tagged: wire version 3 landed before
-it was cut, and a wire bump wants a revision of its own, so its changes ship in
-`viprs.3`.
+Five archives, published as [`acadsharp-3.7.1-viprs.3`](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.3),
+which is a build of the tree you are reading. Check the digest before you
+unpack one: `shasum -a 256 <file>`, or `sha256sum` on Linux.
+`tests/test_release_workflow.py` holds the two halves together, so a download
+link with no digest beside it fails, and so does a digest with nothing saying
+what it hashed. `viprs.2` was a revision of this tree that was never tagged:
+wire version 3 landed before it was cut, and a wire bump wants a revision of
+its own, so its changes ship in `viprs.3`.
 
 `static_certified` says whether the static half of that archive was measured to
 link **and run**. It is false for mac, where NativeAOT emits Mach-O and the
@@ -44,25 +35,13 @@ driver has never attempted a static build. On the two musl targets it records
 the C recipe, which was measured; the cargo recipe is not usable there yet, and
 `docs/LINKINFO.md` in the archive says why.
 
-| archive | target | static_certified | sha256 | notes |
-| --- | --- | --- | --- | --- |
-| [`acadsharp-linux-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.1/acadsharp-linux-x64.tgz) | `x86_64-unknown-linux-gnu` | true | `4cbdbbdd03c4431780ddca80a1d660e6940ff561734d666e162d6fb50438136e` | |
-| [`acadsharp-linux-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.1/acadsharp-linux-arm64.tgz) | `aarch64-unknown-linux-gnu` | true | `dd938ef919d437eedc1c243fd05c405c6b77a9343d3c478d3994e8c57808cf3d` | |
-| [`acadsharp-musl-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.1/acadsharp-musl-x64.tgz) | `x86_64-unknown-linux-musl` | true | `049964119a49fa9e71779bd00acf2b81a2be1faf78e5ea356656619346c2f149` | |
-| [`acadsharp-musl-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.1/acadsharp-musl-arm64.tgz) | `aarch64-unknown-linux-musl` | true | `c39302d7de0bb2507130615e068465ab95851b1445b356faffb366c7831e48b3` | |
-| [`acadsharp-mac-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.1/acadsharp-mac-arm64.tgz) | `aarch64-apple-darwin` | false | `b809dc5e8a488f6bb71a065386225be9e706225873a244969165c374b8c59347` | **does not load, see below** |
-
-**The mac archive in that table cannot be linked against.**
-`lib/libacadsharp_native.dylib` in `acadsharp-3.7.1-viprs.1` records its own
-name as `@rpath/viprs_acadsharp.dylib`, which is the assembly name NativeAOT
-writes into `LC_ID_DYLIB` at link time, and no file of that name is anywhere in
-the archive. The linker copies that string into your binary, so the loader has
-nothing to expand and the process dies before `main`. Nothing caught it because
-the only mac check was a `dlopen` on an absolute path, and `dlopen` by absolute
-path never reads the recorded name. `docs/LINKINFO.md`'s mac paragraph
-describes the fixed archive rather than this one, and says so. The fix is in the
-tree (#95) and it ships with `viprs.3`'s mac archive; until that one is up
-(#183) there is no mac archive here worth downloading.
+| archive | target | static_certified | sha256 |
+| --- | --- | --- | --- |
+| [`acadsharp-linux-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.3/acadsharp-linux-x64.tgz) | `x86_64-unknown-linux-gnu` | true | `cca6400fe2a2ec4b2ae55b11a0f5a37e6d3fde2861978444f4d4f64529c5ae6c` |
+| [`acadsharp-linux-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.3/acadsharp-linux-arm64.tgz) | `aarch64-unknown-linux-gnu` | true | `0d9109b8e60c8a3f03585d6f9a567c89ac5507f824506d77af47bc3a52e20190` |
+| [`acadsharp-musl-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.3/acadsharp-musl-x64.tgz) | `x86_64-unknown-linux-musl` | true | `eb101c336f4991ca03c64233be4fc9df5403960e3c0a9be9f3cc8f40f2d636b3` |
+| [`acadsharp-musl-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.3/acadsharp-musl-arm64.tgz) | `aarch64-unknown-linux-musl` | true | `d5ef11d165db41464636ee6237451b264b8817acb8cc0ecbe9ecb347c329609e` |
+| [`acadsharp-mac-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.3/acadsharp-mac-arm64.tgz) | `aarch64-apple-darwin` | false | `357ef68673c17c0b2449990dcf31fc5ceddcde6aa63f10ff5343447c9aba2174` |
 
 Five archives, not six: there is no Microsoft-platform artifact here, and the
 mac slice is Apple Silicon only. The Rust triple lives in each archive's
