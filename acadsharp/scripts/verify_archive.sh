@@ -604,9 +604,9 @@ LINKINFO_FIELDS = (
 # a consumer cannot parse is worse than one it can compare and reject.
 HEX_IDENTITY_FIELDS = (("viprs_dep_commit", 40), ("shim_sha256", 64))
 # The release those two fields first appeared in. Every archive published
-# before it carries neither -- `3.7.1-viprs.1` is still published -- and the archive's own README
-# tells a consumer to run this script on it, from a checkout of this
-# repository rather than from the archive. So refusing those is refusing a
+# before it carries neither -- `3.7.1-viprs.1` is still published --
+# and the archive's own README tells a consumer to run this script on it,
+# from a checkout of this repository rather than from the archive. So refusing those is refusing a
 # good archive for a field that is absent rather than wrong, on the one
 # path the documentation prescribes. Below the floor their absence is one
 # NOTE and nothing else; at or above it their absence is a defect and is
