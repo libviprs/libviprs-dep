@@ -21,12 +21,13 @@ against.
 ## Downloads
 
 Five archives, published as [`acadsharp-3.7.1-viprs.1`](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.1).
+The Linux builds of the current tree are newer than this table, see below.
 Check the digest before you unpack one: `shasum -a 256 <file>`, or `sha256sum`
 on Linux. `tests/test_release_workflow.py` holds the two halves together, so a
 download link with no digest beside it fails, and so does a digest with nothing
 saying what it hashed.
 
-**The mac half of `acadsharp-3.7.1-viprs.3` is not cut yet.** The four Linux
+**The mac archive for `acadsharp-3.7.1-viprs.3` is not cut yet.** The four Linux
 archives are on [the viprs.3 release](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.3),
 with their digests on that page, and those are a build of the tree you are
 reading, so take those. The table below is still `viprs.1` because it lists
