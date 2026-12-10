@@ -6,9 +6,12 @@ compiles with the musl-cross-make gcc, which predates that spelling and
 refuses it (`unrecognized command-line option '-std=c23'; did you mean
 '-std=c2x'?`), so the static pass dies on the first brotli file.
 
-`patches/musl.py` has to rewrite the flag to `-std=c2x` and restore the
-C23 value of `__STDC_VERSION__`, the same fix bblanchon/pdfium-binaries
-carries in patches/musl/build.patch. These tests run the patch script on a
+`patches/musl.py` has to rewrite the flag to `-std=c2x`, and nothing more.
+bblanchon/pdfium-binaries also redefines `__STDC_VERSION__` to the C23 value,
+and on musl/x64 that breaks nasm: its `compiler.h` skips `<stdbool.h>`
+whenever `__STDC_VERSION__ >= 202311L` because C23 makes `bool` a
+keyword, which gcc 11 in `-std=c2x` mode does not, so every nasm file dies
+on `unknown type name 'bool'`. These tests run the patch script on a
 miniature tree holding the real block from chromium/8212.
 """
 
@@ -69,9 +72,16 @@ def test_issue_184_base_mode_replaces_c23_for_musl_gcc(tmp_path):
         "musl.py --mode base left -std=c23 in build/config/compiler/BUILD.gn, "
         "which the musl-cross-make gcc rejects"
     )
-    assert '"-std=c2x"' in text
-    assert '"-D__STDC_VERSION__=202311L"' in text
-    assert '"-U__STDC_VERSION__"' in text
+    assert 'cflags_c += [ "-std=c2x" ]' in text
+
+
+def test_issue_184_stdc_version_is_left_to_the_compiler(tmp_path):
+    compiler_gn = make_tree(tmp_path)
+    run_patch(tmp_path)
+    assert "__STDC_VERSION__" not in compiler_gn.read_text(), (
+        "redefining __STDC_VERSION__ to 202311L makes nasm skip <stdbool.h> under a gcc "
+        "that has no bool keyword, which is what broke musl/x64"
+    )
 
 
 def test_issue_184_the_cxx_flags_are_left_alone(tmp_path):
