@@ -10,6 +10,8 @@ both ``libpdfium.a`` and ``libpdfium.so``:
       to ``//build/toolchain/linux/musl``, disable ``-fstack-protector``.
     - ``third_party/highway/BUILD.gn``: disable ``HWY_AVX3_SPR`` on
       32-bit (otherwise highway emits broken SIMD on musl x86).
+    - ``build/config/compiler/BUILD.gn``: ``-std=c23`` -> ``-std=c2x``,
+      which the musl-cross-make gcc understands (82xx and later, #184).
     - Install the musl GN toolchain at
       ``build/toolchain/linux/musl/BUILD.gn`` (gcc_toolchain entries for
       x86/x64/arm/arm64 using musl-cross-make prefixes).
@@ -148,6 +150,33 @@ def patch_highway_build_gn(pdfium_dir: Path) -> None:
     print("Applied: highway BUILD.gn -> disable HWY_AVX3_SPR")
 
 
+def patch_compiler_build_gn(pdfium_dir: Path) -> None:
+    """Patch build/config/compiler/BUILD.gn: -std=c23 -> -std=c2x.
+
+    From the 82xx branches Chromium passes -std=c23 to every C compile on
+    non-Windows targets, and the musl-cross-make gcc predates that spelling,
+    so the static pass dies on the first C file (#184). -std=c2x is the same
+    language mode under its older name; __STDC_VERSION__ is redefined to the
+    C23 value so code that tests it sees what -std=c23 would have given it.
+    Same fix as bblanchon/pdfium-binaries' patches/musl/build.patch. Branches
+    that pass no -std=c23 (8085 and earlier) are left alone.
+    """
+    compiler_gn = pdfium_dir / "build" / "config" / "compiler" / "BUILD.gn"
+    if not compiler_gn.exists():
+        print(f"WARNING: {compiler_gn} not found — skipping")
+        return
+
+    text = compiler_gn.read_text()
+    old = 'cflags_c += [ "-std=c23" ]'
+    new = 'cflags_c += [ "-std=c2x", "-U__STDC_VERSION__", "-D__STDC_VERSION__=202311L" ]'
+    if old not in text:
+        print("compiler BUILD.gn passes no -std=c23 — skipping")
+        return
+
+    compiler_gn.write_text(text.replace(old, new))
+    print("Applied: compiler BUILD.gn -> -std=c2x for musl gcc")
+
+
 def install_musl_toolchain(pdfium_dir: Path) -> None:
     """Install the musl GN toolchain definition."""
     toolchain_dir = pdfium_dir / "build" / "toolchain" / "linux" / "musl"
@@ -274,6 +303,7 @@ def main() -> None:
         patch_fpdfview_h(pdfium_dir)
         patch_buildconfig_gn(pdfium_dir)
         patch_highway_build_gn(pdfium_dir)
+        patch_compiler_build_gn(pdfium_dir)
         install_musl_toolchain(pdfium_dir)
     if args.mode in ("shared", "all"):
         patch_build_gn_shared(pdfium_dir)
