@@ -94,9 +94,9 @@ class TestTheTypesExist:
     def test_the_numbers_are_17_18_and_19(self):
         src = read(WIRE_FORMAT)
         for name, number in (("Layer", 17), ("InstanceBegin", 18), ("InstanceEnd", 19)):
-            assert re.search(
-                rf"public const ushort Type{name}\s*=\s*{number};", src
-            ), f"WireFormat.cs has no Type{name} = {number}"
+            assert re.search(rf"public const ushort Type{name}\s*=\s*{number};", src), (
+                f"WireFormat.cs has no Type{name} = {number}"
+            )
 
     def test_none_of_them_is_geometry(self):
         src = read(WIRE_FORMAT)
