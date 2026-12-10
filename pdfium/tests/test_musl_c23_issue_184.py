@@ -100,7 +100,7 @@ def test_issue_184_running_base_twice_does_not_stack_the_rewrite(tmp_path):
     assert compiler_gn.read_text() == once
 
 
-def test_issue_184_a_branch_without_c23_still_patches(tmp_path):
+def test_issue_184_a_branch_without_c23_is_left_alone(tmp_path):
     # 8085 and earlier pass no -std=c23; the patch must not fail on them.
     compiler_gn = make_tree(tmp_path, compiler_gn='cflags_c += [ "-std=c11" ]\n')
     run_patch(tmp_path)

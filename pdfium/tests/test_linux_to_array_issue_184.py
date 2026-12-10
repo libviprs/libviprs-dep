@@ -89,6 +89,31 @@ def test_issue_184_base_mode_drops_std_to_array_from_fx_unicode(tmp_path):
     assert "});" not in text
 
 
+def test_issue_184_the_rewrite_is_exactly_the_8085_form(tmp_path):
+    cpp = make_tree(tmp_path)
+    run_patch(tmp_path)
+    expected = (
+        FX_UNICODE_8212.replace("constexpr auto ", "constexpr uint16_t ")
+        .replace(" = std::to_array<uint16_t>({", "[] = {")
+        .replace("\n});", "\n};")
+    )
+    for name in NAMES:
+        expected = expected.replace(f"{name}.size()", f"std::size({name})")
+    assert cpp.read_text() == expected
+
+
+def test_issue_184_a_table_it_cannot_rewrite_fails_the_patch(tmp_path):
+    odd = FX_UNICODE_8212 + "constexpr auto kOther = std::to_array<const uint16_t>({\n1,\n});\n"
+    make_tree(tmp_path, fx_unicode=odd)
+    result = subprocess.run(
+        [sys.executable, str(PATCH), str(tmp_path), "--mode", "base"],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode != 0
+    assert "std::to_array" in result.stderr
+
+
 def test_issue_184_the_size_checks_still_name_65536(tmp_path):
     cpp = make_tree(tmp_path)
     run_patch(tmp_path)

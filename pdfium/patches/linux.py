@@ -113,7 +113,8 @@ def patch_fx_unicode_to_array(pdfium_dir: Path) -> None:
     against the system libstdc++, and Chromium's clang turns libstdc++'s
     ``__to_array`` over a 65536-element pack into a zero-length array, so
     the table is not a constant expression and the build stops (#184).
-    This puts each table back in the form 8085 used,
+    Base mode runs before both passes, so the shared .so gets the plain
+    arrays too, which is harmless. This puts each table back in the form 8085 used,
     ``constexpr uint16_t NAME[] = {...};`` read through ``std::size(NAME)``.
     The bytes are the same; only the container type changes.
     """
@@ -134,7 +135,11 @@ def patch_fx_unicode_to_array(pdfium_dir: Path) -> None:
 
     text = decl.sub(r"constexpr uint16_t \1[] = {\n\2\n};", text)
     for name, _ in names:
-        text = text.replace(f"{name}.size()", f"std::size({name})")
+        text = re.sub(rf"\b{name}\.size\(\)", f"std::size({name})", text)
+    if "std::to_array" in text:
+        # A table upstream spelled differently would be left half-patched
+        # and fail later inside a 30-minute docker build. Say so here.
+        sys.exit(f"fx_unicode.cpp still uses std::to_array after the rewrite: {cpp}")
     cpp.write_text(text)
     print(f"Applied: fx_unicode.cpp -> plain arrays ({', '.join(n for n, _ in names)})")
 
