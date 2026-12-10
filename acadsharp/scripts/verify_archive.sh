@@ -35,9 +35,9 @@
 #      Two manifests in one archive naming two different commits is the
 #      state where neither can be trusted, and it is the only part of
 #      this pair the bytes can settle.
-#      Those two fields arrived in 3.7.1-viprs.2, and `acadsharp-latest`
-#      still points at 3.7.1-viprs.1, which the README of that archive
-#      tells its consumer to verify with this script. So an archive whose
+#      Those two fields arrived in 3.7.1-viprs.2, and 3.7.1-viprs.1 is
+#      still published, with a README that tells its consumer to verify
+#      it with this script. So an archive whose
 #      `artifact_version` is below that floor may omit them and gets one
 #      NOTE saying so; at or above the floor they are required as any
 #      other frozen field; and a value that is present but malformed is
@@ -604,10 +604,9 @@ LINKINFO_FIELDS = (
 # a consumer cannot parse is worse than one it can compare and reject.
 HEX_IDENTITY_FIELDS = (("viprs_dep_commit", 40), ("shim_sha256", 64))
 # The release those two fields first appeared in. Every archive published
-# before it carries neither -- including the bytes `acadsharp-latest`
-# points at, which are `3.7.1-viprs.1` -- and the archive's own README
-# tells a consumer to run this script on it, from a checkout of this
-# repository rather than from the archive. So refusing those is refusing a
+# before it carries neither -- `3.7.1-viprs.1` is still published --
+# and the archive's own README tells a consumer to run this script on it,
+# from a checkout of this repository rather than from the archive. So refusing those is refusing a
 # good archive for a field that is absent rather than wrong, on the one
 # path the documentation prescribes. Below the floor their absence is one
 # NOTE and nothing else; at or above it their absence is a defect and is
