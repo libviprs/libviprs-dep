@@ -156,10 +156,11 @@ def patch_compiler_build_gn(pdfium_dir: Path) -> None:
     From the 82xx branches Chromium passes -std=c23 to every C compile on
     non-Windows targets, and the musl-cross-make gcc predates that spelling,
     so the static pass dies on the first C file (#184). -std=c2x is the same
-    language mode under its older name; __STDC_VERSION__ is redefined to the
-    C23 value so code that tests it sees what -std=c23 would have given it.
-    Same fix as bblanchon/pdfium-binaries' patches/musl/build.patch. Branches
-    that pass no -std=c23 (8085 and earlier) are left alone.
+    language mode under its older name. __STDC_VERSION__ is deliberately NOT
+    redefined to the C23 value the way bblanchon/pdfium-binaries does: nasm's
+    compiler.h then skips <stdbool.h>, expecting the C23 bool keyword that
+    gcc 11 does not have, and musl/x64 dies in every nasm file. Branches that
+    pass no -std=c23 (8085 and earlier) are left alone.
     """
     compiler_gn = pdfium_dir / "build" / "config" / "compiler" / "BUILD.gn"
     if not compiler_gn.exists():
@@ -168,7 +169,7 @@ def patch_compiler_build_gn(pdfium_dir: Path) -> None:
 
     text = compiler_gn.read_text()
     old = 'cflags_c += [ "-std=c23" ]'
-    new = 'cflags_c += [ "-std=c2x", "-U__STDC_VERSION__", "-D__STDC_VERSION__=202311L" ]'
+    new = 'cflags_c += [ "-std=c2x" ]'
     if old not in text:
         print("compiler BUILD.gn passes no -std=c23 — skipping")
         return
