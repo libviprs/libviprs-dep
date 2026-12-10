@@ -548,10 +548,10 @@ dependency's flake should not colour another's release run red.
   run fails. An archive that disagrees with its own tag is worse than a
   missing one because it looks right.
 
-`acadsharp-3.7.1-viprs.1` is cut, with five archives on it, and
-`acadsharp/README.md` links them. `acadsharp/VERSION` now says
-`3.7.1-viprs.2`, which is not cut, and that is the next one to publish.
-Dispatch it by hand, for the same reason zstd's has to be dispatched:
+`acadsharp-3.7.1-viprs.3` is cut, with all five archives on it,
+`acadsharp-latest` points at it, and `acadsharp/README.md` links them.
+`viprs.2` was never cut, because wire version 3 landed first. The next
+revision gets dispatched by hand, for the same reason zstd's has to be:
 publishing an already-committed version changes no file, so there is
 nothing to push at `release`.
 
@@ -572,11 +572,12 @@ Three things go with cutting one, and the workflow does none of them.
   what `release-notes` writes when the run finishes: five URLs and five
   digests, and the paragraph saying the pinned tag is not cut yet comes
   out with them.
-- `viprs.1`'s mac archive does not load, which is #95, and both
-  `acadsharp/README.md` and `acadsharp/docs/LINKINFO.md` tell a consumer
-  so. Those two passages come out with the release that fixes it and not
-  before, because `LINKINFO.md` ships inside the archive and a consumer
-  holding the broken one has nothing else to read.
+- A warning about a broken archive stays in `acadsharp/README.md` and
+  `acadsharp/docs/LINKINFO.md` until the release that fixes it is up, and
+  not before, because `LINKINFO.md` ships inside the archive and a consumer
+  holding the broken one has nothing else to read. `viprs.1`'s mac archive
+  (#95) was the case: its warnings came out once `viprs.3`'s mac archive
+  was on the page (#183).
 
 To try the whole thing without committing to a version, dispatch it with
 the `version` input set to a throwaway (`3.7.1-viprs.0`, say). It needs a
