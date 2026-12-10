@@ -26,16 +26,16 @@ on Linux. `tests/test_release_workflow.py` holds the two halves together, so a
 download link with no digest beside it fails, and so does a digest with nothing
 saying what it hashed.
 
-**`acadsharp/VERSION` says 3.7.1-viprs.3, and the tag `acadsharp-3.7.1-viprs.3`
-is not cut yet.** Everything in the table is `viprs.1`, which is the newest
-thing there is to download: those URLs resolve and those digests are that
-release's, and both stay right whatever this directory does next. What they are
-not is a build of the tree you are reading. The shim moved after that tag went
-up, so the archives below flatten a drawing differently from the source beside
-them, and the run that publishes `viprs.3` replaces every row here with its own
-digests. `viprs.2` was a revision of this tree that was never tagged: wire
-version 3 landed before it was cut, and a wire bump wants a revision of its
-own, so its changes ship in `viprs.3`.
+**The mac half of `acadsharp-3.7.1-viprs.3` is not cut yet.** The four Linux
+archives are on [the viprs.3 release](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.3),
+with their digests on that page, and those are a build of the tree you are
+reading, so take those. The table below is still `viprs.1` because it lists
+all five targets from one release, and it moves to `viprs.3` once the mac
+archive is up (#183). Until then its Linux rows are a build of an older shim,
+which flattens a drawing differently from the source beside them. `viprs.2`
+was a revision of this tree that was never tagged: wire version 3 landed before
+it was cut, and a wire bump wants a revision of its own, so its changes ship in
+`viprs.3`.
 
 `static_certified` says whether the static half of that archive was measured to
 link **and run**. It is false for mac, where NativeAOT emits Mach-O and the
@@ -60,8 +60,8 @@ nothing to expand and the process dies before `main`. Nothing caught it because
 the only mac check was a `dlopen` on an absolute path, and `dlopen` by absolute
 path never reads the recorded name. `docs/LINKINFO.md`'s mac paragraph
 describes the fixed archive rather than this one, and says so. The fix is in the
-tree (#95) and it ships with `viprs.3`; until that tag is cut there is no mac
-archive here worth downloading.
+tree (#95) and it ships with `viprs.3`'s mac archive; until that one is up
+(#183) there is no mac archive here worth downloading.
 
 Five archives, not six: there is no Microsoft-platform artifact here, and the
 mac slice is Apple Silicon only. The Rust triple lives in each archive's
