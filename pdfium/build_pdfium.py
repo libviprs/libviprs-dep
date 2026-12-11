@@ -240,6 +240,14 @@ def gn_args_static_for(plat, gn_cpu, extra_args):
 # with BTI support, so the linker fails with -z force-bti.
 GN_ARGS_ARM64 = 'arm_control_flow_integrity = "none"'
 
+# musl/arm64 only: from chromium/82xx PDFium builds libyuv, whose arm64
+# NEON target asks for -march=armv8-a+dotprod+i8mm and uses `udot` in
+# inline asm, which the musl-cross-make assembler refuses, and whose SME
+# target needs a -march gcc 11 does not know. Both off, as
+# bblanchon/pdfium-binaries does for musl/arm64; libyuv falls back to its
+# portable C rows (#184).
+GN_ARGS_MUSL_ARM64 = "libyuv_use_neon = false\nlibyuv_use_sme = false"
+
 # Parallel Docker builds are each expected to peak around this much
 # memory (ninja link + clang compile + Docker layer overhead). This is a
 # conservative estimate — tune with --mem-per-build if runs serialize
@@ -1356,7 +1364,7 @@ def _make_dockerfile_musl(version, arch):
     # (pdfium's default on arm64) fails with "collect2: error: ld
     # returned 1 exit status". Pass arm_control_flow_integrity = "none"
     # so the linker doesn't require BTI on the prebuilt toolchain libs.
-    extra_args = GN_ARGS_ARM64 if arch == "arm64" else ""
+    extra_args = f"{GN_ARGS_ARM64}\n{GN_ARGS_MUSL_ARM64}" if arch == "arm64" else ""
     gn_args_shared = gn_args_for("musl", gn_cpu, extra_args)
     # pdf_is_complete_lib triggers PDFium's own BUILD.gn branch that sets
     # static_component_type = "static_library", complete_static_lib = true,

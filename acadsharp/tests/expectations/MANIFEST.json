@@ -1,0 +1,1442 @@
+{
+  "batch_bytes": 65536,
+  "fixtures": {
+    "g11_codepage.dwg": {
+      "batches": 1,
+      "bytes": 9643,
+      "decode_code": "OK",
+      "document_drawing_version": 1018,
+      "document_maintenance_version": 104,
+      "kinds": {
+        "Arc": 1,
+        "Circle": 1,
+        "InstanceBegin": 1,
+        "InstanceEnd": 1,
+        "Layer": 2,
+        "Line": 2,
+        "Text": 2,
+        "Warning": 3
+      },
+      "live_handles": 0,
+      "notification_count": 3,
+      "output_bytes": 1324,
+      "records": 13,
+      "sha256": "04ae1bca9e384c9604aff632b838a3497236daf9d79be7b073148a696d12b089",
+      "view_count": 2,
+      "view_extents": [
+        "-11.5,-22.25,101.5,202.25",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g11_shapes.dwg": {
+      "batches": 1,
+      "bytes": 10891,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Arc": 1,
+        "Circle": 1,
+        "InstanceBegin": 1,
+        "InstanceEnd": 1,
+        "Layer": 2,
+        "Line": 2,
+        "Text": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1376,
+      "records": 13,
+      "sha256": "e54abbe4b4b24499783edc1d5c7251db66fa1683fb0197f2f3704b3eeee45813",
+      "view_count": 2,
+      "view_extents": [
+        "-11.5,-22.25,101.5,202.25",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_arc.dwg": {
+      "batches": 1,
+      "bytes": 10539,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Arc": 1,
+        "Layer": 2,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 980,
+      "records": 7,
+      "sha256": "c3b09b470908d35265ef50e2aa70db9551533286778dc9182018cd4f059785b1",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_attdef_block.dwg": {
+      "batches": 1,
+      "bytes": 10987,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 1,
+        "InstanceEnd": 1,
+        "Layer": 2,
+        "Line": 1,
+        "Text": 3,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1356,
+      "records": 12,
+      "sha256": "913a668432980cc923bd8682aaf2a3780dfe426f804866caa2baf0970ee3d022",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_bad_extents.dwg": {
+      "batches": 1,
+      "bytes": 10539,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Line": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 956,
+      "records": 7,
+      "sha256": "a5abb97b569dfde20a17676f330dc010a7279269d18bcc6dc2a263059d00f1f4",
+      "view_count": 2,
+      "view_extents": [
+        "1E+20,1E+20,-1E+20,-1E+20",
+        "1E+20,1E+20,-1E+20,-1E+20"
+      ],
+      "views_without_extents": 2
+    },
+    "g13_circle.dwg": {
+      "batches": 1,
+      "bytes": 10539,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Circle": 1,
+        "Layer": 2,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 964,
+      "records": 7,
+      "sha256": "6122b77ff962a84e7b18a07c7a3b92da9934ec82044ca363032d53c45167a523",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_deep_blocks.dwg": {
+      "batches": 1,
+      "bytes": 11051,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 6,
+        "InstanceEnd": 6,
+        "Layer": 2,
+        "Line": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1316,
+      "records": 19,
+      "sha256": "2749f007a82dd4156b61c151ebb6097cb1d36d4551d6e31611b8d39e86fb0f19",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_dimension.dwg": {
+      "batches": 1,
+      "bytes": 11019,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 3,
+        "Line": 3,
+        "Point": 4,
+        "Polygon": 2,
+        "Text": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1828,
+      "records": 17,
+      "sha256": "1460af678540fef90a9514d020fce2ea9c085e5cc4dacc4bc64f81e96b7bd6d4",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_dimension_arrow.dwg": {
+      "batches": 1,
+      "bytes": 11243,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 3,
+        "Line": 7,
+        "Point": 4,
+        "Polygon": 2,
+        "Text": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 2228,
+      "records": 25,
+      "sha256": "cebfb98fd4aeec44971673dfc45b66f169a009f66acba6b306518f382bd4e567",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_dimension_shallow.dwg": {
+      "batches": 1,
+      "bytes": 11979,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 3,
+        "Line": 12,
+        "Point": 16,
+        "Polygon": 8,
+        "Text": 4,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 4552,
+      "records": 47,
+      "sha256": "f62d9df1588434447b034dc0fd4c76e806973c63bc83aea2146ebf0d9aca4a36",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_ellipse.dwg": {
+      "batches": 1,
+      "bytes": 10539,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Ellipse": 1,
+        "Layer": 2,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1004,
+      "records": 7,
+      "sha256": "253a70252949dd6521e520dd97effa51c976882e6b9395cb1931d575cb0e677b",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_empty_view.dwg": {
+      "batches": 1,
+      "bytes": 10507,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Warning": 5
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 944,
+      "records": 7,
+      "sha256": "4183049d5a6272f15ca020437094fc6645c31e68a9b55f3fc025044379add414",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_face3d.dwg": {
+      "batches": 1,
+      "bytes": 10923,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Polygon": 6,
+        "Warning": 5
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 2148,
+      "records": 17,
+      "sha256": "025e5769c0efcedaca4e0286e69e7848539c681ede41854ae1a30da18df4c3f5",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_fit_spline.dwg": {
+      "batches": 1,
+      "bytes": 10987,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Spline": 8,
+        "Warning": 10
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 3380,
+      "records": 20,
+      "sha256": "4d2f28af3f6141936b659e56a18de61485ea5071e76d1190835bc968ddbe6142",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_hatch.dwg": {
+      "batches": 1,
+      "bytes": 10827,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Polygon": 3,
+        "Spline": 1,
+        "Warning": 6
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1900,
+      "records": 12,
+      "sha256": "c8697b49ce3eed4bffee80d60c69963d44bf3aa5c1661a33021737b153970da9",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_hatch_fill.dwg": {
+      "batches": 1,
+      "bytes": 10731,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Polygon": 4,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1524,
+      "records": 10,
+      "sha256": "e38b061af0f3ffd34fa061c954743f033b85783a6f124d2660a6172752137774",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_insert.dwg": {
+      "batches": 1,
+      "bytes": 10795,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Circle": 1,
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Line": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1148,
+      "records": 12,
+      "sha256": "c8c1fcb0bdbd34c634c64ffc36421ffac7c59332e310018d9549986f7d5c86d1",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_invisible.dwg": {
+      "batches": 1,
+      "bytes": 10955,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Circle": 1,
+        "InstanceBegin": 1,
+        "InstanceEnd": 1,
+        "Layer": 2,
+        "Line": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1104,
+      "records": 10,
+      "sha256": "208c645aeb62d04a819ee7b01a2450acc810a27593623024beabdc63d3e4101f",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_layers.dwg": {
+      "batches": 1,
+      "bytes": 11019,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Circle": 4,
+        "InstanceBegin": 4,
+        "InstanceEnd": 4,
+        "Layer": 5,
+        "Line": 4,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1812,
+      "records": 25,
+      "sha256": "ce59783ee0804e44e6db2c6e27820332187b8470337afa513c5b59e179530321",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_leader.dwg": {
+      "batches": 1,
+      "bytes": 10923,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Polyline": 5,
+        "Warning": 8
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 2440,
+      "records": 19,
+      "sha256": "6fbf1b031622a8df6bdff1d755e139391f29fe38575d81a0453dc4f58bb5603a",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_line.dwg": {
+      "batches": 1,
+      "bytes": 10539,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Line": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 956,
+      "records": 7,
+      "sha256": "9e914e1c1cf03c55b88813679e1aa594b35b9c7c039c6debec799a8bc87c1476",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_long_text.dwg": {
+      "batches": 1,
+      "bytes": 10571,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Text": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 9172,
+      "records": 7,
+      "sha256": "b9c8b8f42779c6785ff9d19e8f8dfc48384739423978dc41065f8d722c126775",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_mesh.dwg": {
+      "batches": 1,
+      "bytes": 10763,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Polygon": 6,
+        "Warning": 7
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 2744,
+      "records": 19,
+      "sha256": "962b4ecde6653787467fc4467e2eb7b08a60027f20a85141c1e6f829e1f12517",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_mesh_bad_faces.dwg": {
+      "batches": 1,
+      "bytes": 10571,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Polygon": 1,
+        "Warning": 8
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1500,
+      "records": 11,
+      "sha256": "5e3c636aea9cdba44869caa68f01ad7caff27a45e3f0c0f02b9b407d87ee98e9",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_mirrored_bulge.dwg": {
+      "batches": 1,
+      "bytes": 10699,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 1,
+        "InstanceEnd": 1,
+        "Layer": 2,
+        "Polyline": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1100,
+      "records": 9,
+      "sha256": "4f947ae65e647dbca558eb1d67ba961a38733718f20c8be66b8e197ffd39faaf",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_mline.dwg": {
+      "batches": 1,
+      "bytes": 11531,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Polyline": 21,
+        "Warning": 6
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 4076,
+      "records": 33,
+      "sha256": "68b999799207002f2ed1ca3c60654e8c109bc01a3b31111938929da23349ce55",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_multileader.dwg": {
+      "batches": 1,
+      "bytes": 11723,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Circle": 1,
+        "InstanceBegin": 3,
+        "InstanceEnd": 3,
+        "Layer": 2,
+        "Line": 6,
+        "Polyline": 7,
+        "Text": 4,
+        "Warning": 10
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 3996,
+      "records": 36,
+      "sha256": "7e16f40a0a1a5ebfc1157a1e0d89111aef48bd30e2aac0057c55a74d2e90e5ea",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_nan_bulge.dwg": {
+      "batches": 1,
+      "bytes": 10604,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Warning": 7
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1284,
+      "records": 9,
+      "sha256": "85e3873b3ba01f03e1451e4dc2e941c432b69b39b03c8ce5e3e502d9e50c39ae",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_nonfinite_records.dwg": {
+      "batches": 1,
+      "bytes": 11148,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Placement": 2,
+        "Point": 1,
+        "Unbounded": 2,
+        "Warning": 13
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 2828,
+      "records": 20,
+      "sha256": "554faca10e6a214d876525df8af7beeb9a32110dfee21a2e64d0cea9054ddd51",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_nonuniform.dwg": {
+      "batches": 1,
+      "bytes": 10699,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Ellipse": 1,
+        "InstanceBegin": 1,
+        "InstanceEnd": 1,
+        "Layer": 2,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1060,
+      "records": 9,
+      "sha256": "e6175bd09a45f390085521c55b42837f049af1f2a3225bf1f1620782150aac7b",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_ocs_mirror.dwg": {
+      "batches": 1,
+      "bytes": 10795,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Arc": 2,
+        "Circle": 2,
+        "Ellipse": 2,
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1596,
+      "records": 16,
+      "sha256": "b0fd5629a7fa9f9007f8cfe47df084b310eee3461d9fef208ebe98f562002c5f",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_ocs_plane.dwg": {
+      "batches": 1,
+      "bytes": 10892,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Arc": 1,
+        "Circle": 2,
+        "Layer": 2,
+        "Polyline": 3,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1572,
+      "records": 12,
+      "sha256": "ec548ccabd14ad4fc785cf7f948d53ebc8ef07cbc05156349f58ef28ef8fe587",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_ocs_rotated.dwg": {
+      "batches": 1,
+      "bytes": 10731,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Arc": 1,
+        "Circle": 1,
+        "InstanceBegin": 1,
+        "InstanceEnd": 1,
+        "Layer": 2,
+        "Polyline": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1284,
+      "records": 11,
+      "sha256": "b981e5c5770ea29d23c0b329a153bb2a72fff9c20c7758348084ac688307ba4c",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_ocs_skew.dwg": {
+      "batches": 1,
+      "bytes": 10828,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Ellipse": 1,
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Polyline": 1,
+        "Warning": 5
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1564,
+      "records": 13,
+      "sha256": "5d5242f2914922521e9bafff42e98700a2f3d62f64f1158fdffa2204747a8c90",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_placement.dwg": {
+      "batches": 1,
+      "bytes": 11499,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Placement": 15,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 4024,
+      "records": 25,
+      "sha256": "1f7475967ef5590a077c05f5d59ce00f419ff32e22faa1b2661972aae6ed6de0",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_point.dwg": {
+      "batches": 1,
+      "bytes": 10828,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Point": 8,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1644,
+      "records": 18,
+      "sha256": "80fb91f9ae02317dac8fe9e9d234caf29e2bf0152dc030812a488f4157fdcd4e",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_polyface_mesh.dwg": {
+      "batches": 1,
+      "bytes": 11243,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Warning": 9
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1416,
+      "records": 15,
+      "sha256": "ccd27150f2a135ded937e02b2ca10a04c58ce250850267e8537839026e1d3c8e",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_polygon_mesh.dwg": {
+      "batches": 1,
+      "bytes": 11404,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Warning": 9
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1416,
+      "records": 15,
+      "sha256": "de3286f404c9a39f707a33b4294f0bdbd433ebdc8f821c3a93afa6535170f322",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_polyline.dwg": {
+      "batches": 1,
+      "bytes": 10731,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Polyline": 3,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1316,
+      "records": 9,
+      "sha256": "815bf452eb40b0c5f75049e3155f13c0c2f3272b2d3464b92d01ee3636635bd3",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_ray_xline.dwg": {
+      "batches": 1,
+      "bytes": 10828,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Line": 1,
+        "Unbounded": 6,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1556,
+      "records": 17,
+      "sha256": "332411ca8ee2e05fce04520594ac87952ff7c36d18c3c279ff5abda03a49cdae",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_scale_1x.dwg": {
+      "batches": 1,
+      "bytes": 12235,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Circle": 64,
+        "Layer": 2,
+        "Line": 64,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 10612,
+      "records": 134,
+      "sha256": "b01dd0ad9a175400e6ba6d1c033e8df862a3a85264efda9dfbe362531617a087",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_slot.dwg": {
+      "batches": 1,
+      "bytes": 10539,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Polyline": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1076,
+      "records": 7,
+      "sha256": "db6c6facccbce67169329528279cba795d4ddb0aaec26bbb8fe04f6475c68ee6",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_slot_block.dwg": {
+      "batches": 1,
+      "bytes": 10731,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 3,
+        "InstanceEnd": 3,
+        "Layer": 2,
+        "Polyline": 3,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1628,
+      "records": 15,
+      "sha256": "41245b50e234db83f45be266a88539665b77f21833a14d2fd05a050fb91f933d",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_solid.dwg": {
+      "batches": 1,
+      "bytes": 10889,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Polygon": 5,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1780,
+      "records": 15,
+      "sha256": "dea64a63b283585bb38b4d5a311ff1aadb9eb57cb399380e180294fe7ceafca1",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_spline.dwg": {
+      "batches": 1,
+      "bytes": 10571,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Spline": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1092,
+      "records": 7,
+      "sha256": "e2540a81ed652694385e89fba90eec7462c6a67e7d47cb3af45f4edd879b1a5a",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_text.dwg": {
+      "batches": 1,
+      "bytes": 10699,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Text": 2,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1108,
+      "records": 8,
+      "sha256": "c791143334c6d2ccda33a72e7e85fc2fd93e2c1b8e8acd5a75e1b2254aa54e0f",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_text_aligned.dwg": {
+      "batches": 1,
+      "bytes": 11243,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 1,
+        "InstanceEnd": 1,
+        "Layer": 2,
+        "Text": 7,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1732,
+      "records": 15,
+      "sha256": "9a5eb797cb20e3369df37f396a3f213e852296b89789857c5db7823d211997d3",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_text_forms.dwg": {
+      "batches": 1,
+      "bytes": 11723,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 1,
+        "InstanceEnd": 1,
+        "Layer": 2,
+        "Line": 1,
+        "Text": 14,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 2652,
+      "records": 23,
+      "sha256": "aceceed251f21bbab67aa224b0f3b20719b7fcab2b97b1c4f6d601dfac80aabf",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_tolerance.dwg": {
+      "batches": 1,
+      "bytes": 10889,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Warning": 9
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 2328,
+      "records": 15,
+      "sha256": "28f3d76765aaf05bac62a0cb7d5fbd9652756fa1caed0506211d3c8a4918f799",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_two_entities.dwg": {
+      "batches": 1,
+      "bytes": 10571,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Line": 2,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1028,
+      "records": 8,
+      "sha256": "d2955fa942a735f18c57a6cacf3e46175de2f6e2e76e0eea4d5697a3faaee757",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_unsupported.dwg": {
+      "batches": 1,
+      "bytes": 10571,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Point": 1,
+        "Polygon": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1100,
+      "records": 8,
+      "sha256": "1a0387b575f894ac8315a1075b0e2399bd3473d24d3eb5b72a2a08f7f62df365",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_wide_polyline.dwg": {
+      "batches": 3,
+      "bytes": 23320,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Polyline": 1,
+        "Warning": 4
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 99276,
+      "records": 7,
+      "sha256": "63495a02a7ef1f359f4be91b1964652ac099b6ac352c986367938882aecd1761",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_wipeout.dwg": {
+      "batches": 1,
+      "bytes": 10923,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "InstanceBegin": 2,
+        "InstanceEnd": 2,
+        "Layer": 2,
+        "Polygon": 5,
+        "Warning": 9
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 3800,
+      "records": 20,
+      "sha256": "272b7d95c2e3fb8923087866353ecf8a2e967fb96a29eb42667e9f643ee45d22",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "g13_xref.dwg": {
+      "batches": 1,
+      "bytes": 10667,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Layer": 2,
+        "Warning": 6
+      },
+      "live_handles": 0,
+      "notification_count": 4,
+      "output_bytes": 1076,
+      "records": 8,
+      "sha256": "4e78ce6186919f14ccfe47a442a787c918391070760d5de27962c76887f363ae",
+      "view_count": 2,
+      "view_extents": [
+        "25.7,19.5,231.3,175.5",
+        "25.7,19.5,231.3,175.5"
+      ],
+      "views_without_extents": 0
+    },
+    "real_AC1018.dwg": {
+      "batches": 1,
+      "bytes": 1097214,
+      "decode_code": "OK",
+      "document_drawing_version": 1018,
+      "document_maintenance_version": 104,
+      "kinds": {
+        "Arc": 3,
+        "Circle": 15,
+        "Ellipse": 1,
+        "InstanceBegin": 16,
+        "InstanceEnd": 16,
+        "Layer": 21,
+        "Line": 112,
+        "Placement": 2,
+        "Point": 40,
+        "Polygon": 160,
+        "Polyline": 33,
+        "Spline": 2,
+        "Text": 84,
+        "Unbounded": 2,
+        "Warning": 41
+      },
+      "live_handles": 0,
+      "notification_count": 24,
+      "output_bytes": 65312,
+      "records": 548,
+      "sha256": "7d26f908516ec5fb89cc8054af33aff233b68a7b63208bbc5b7f9f4d9bff9866",
+      "view_count": 4,
+      "view_extents": [
+        "0,0,0,0",
+        "1.0499999523162842,0.7999999523162842,9.44999957084656,7.1999995708465585",
+        "1.0499999523162842,0.7999999523162842,9.44999957084656,7.1999995708465585",
+        "1.1359999048428264,0.793333355836042,10.223999143585445,7.140000202524382"
+      ],
+      "views_without_extents": 0
+    },
+    "real_AC1032.dwg": {
+      "batches": 2,
+      "bytes": 1081979,
+      "decode_code": "OK",
+      "document_drawing_version": 1032,
+      "document_maintenance_version": 228,
+      "kinds": {
+        "Arc": 3,
+        "Circle": 15,
+        "Ellipse": 1,
+        "InstanceBegin": 16,
+        "InstanceEnd": 16,
+        "Layer": 19,
+        "Line": 113,
+        "Placement": 2,
+        "Point": 40,
+        "Polygon": 160,
+        "Polyline": 33,
+        "Spline": 2,
+        "Text": 84,
+        "Unbounded": 2,
+        "Warning": 48
+      },
+      "live_handles": 0,
+      "notification_count": 31,
+      "output_bytes": 66700,
+      "records": 554,
+      "sha256": "0e8faaca949c9429c92240082d9ea4d3524aca5baf7c7815ec439245c321b528",
+      "view_count": 4,
+      "view_extents": [
+        "0,0,0,0",
+        "1.0499999523162842,0.7999999523162842,9.44999957084656,7.1999995708465585",
+        "1.0499999523162842,0.7999999523162842,9.44999957084656,7.1999995708465585",
+        "1.1359999048428264,0.793333355836042,10.223999143585445,7.140000202524382"
+      ],
+      "views_without_extents": 0
+    }
+  },
+  "recorded": "2026-11-25",
+  "runner": "fixturegen decode --dump, mcr.microsoft.com/dotnet/sdk:10.0.401-noble, linux/arm64",
+  "shim": {
+    "sha256": "0d1d5824c687fc800028a758faeb3e391520b718dabf7a6e612c3ad99a874601",
+    "sources": {
+      "native/Abi.cs": "908b4db5e3dc790a0630af45079440ee00bb811ea438426413d340cedb2016b6",
+      "native/Adapter/Flatten.Curves.cs": "3e81dc6b2235af16ce9fadae841f5490d5b78e0b89ed3c245245045f4b131a8c",
+      "native/Adapter/Flatten.Faces.cs": "5e698ebfa5990a7017ea098fde541f68cec59df23612229dac03a73d2335fc3d",
+      "native/Adapter/Flatten.Leaders.cs": "6209dfe1ef72a247bc971e354b1fbe3f095fa747bb76c084eaf240da68a43abc",
+      "native/Adapter/Flatten.MLine.cs": "b06a2f46de4c456c1462a9d36ef46fc4a5f46d109ab25cb55325b5a642639dff",
+      "native/Adapter/Flatten.Masks.cs": "0e7ee61ff56a3426ce3ffa0d8d3440d73d5f10e3f32253bfd47c8131f8de23c7",
+      "native/Adapter/Flatten.MultiLeaders.cs": "827b18e11c76ef52e71f454fd6b12424888aa55d62fe60d059fa6f01191c940f",
+      "native/Adapter/Flatten.Placements.cs": "714df26800c7bbbea71f2f388ed8c6be386f777242ea315d11d8e96f17117656",
+      "native/Adapter/Flatten.Points.cs": "409429722fdabeb4da39e6a3613445120c37b664d49f1e79db99b00b127418c9",
+      "native/Adapter/Flatten.Text.cs": "d8d33d2b1e47df6a526185180acd9884afc86e81781b63d4896142d4d2546009",
+      "native/Adapter/Flatten.Unbounded.cs": "ed6178065ae86456db10b504448d9c09dd841a5389bf248fda76a58d75a8054f",
+      "native/Adapter/Flattener.cs": "7944113c1ce6b04d8cf7f75ec587a7e79bc09bcedf59093f6fed6580d0fcc0d6",
+      "native/Adapter/RecordName.cs": "c2a0c1fdfdd855f52b46f83f67b493c283d0c97a0a4a5b68d63a3fcb7f73f7ab",
+      "native/Adapter/RefusedKinds.cs": "67aa09a53c85ff7fa27c8acd1077391d18eb74f4f7d68fa506ca15926acaaa1d",
+      "native/Adapter/VersionGate.cs": "203178cfe431e771057d41adc596cf69022148f4e2c05e493e42d671407029fa",
+      "native/Adapter/WarningCodes.cs": "b9e9d26d0cce9e286e81cd4d527a84e327ef7e4e42bc4d3e2209c2e743adfa15",
+      "native/Probe.cs": "20324264668fc97753262780564739f785439c807834756d2e8dade0fe681e73",
+      "native/Sources/AcadSharpSource.cs": "7bdf7f3c69be69f4fabdaf30fac2c91b4a63d353157c20befcc0b38b9a4cfc7e",
+      "native/Sources/IDocumentSource.cs": "a5b7c6d8f56b1fe3876c01925a6eefd7438f01bed4c443181f66abfa1380f27b",
+      "native/Sources/SourceFactory.cs": "b7c860ab7f06e643260359ba591bf01d3901e6fb1799aa09c91a7be65970617b",
+      "native/Sources/SyntheticSource.cs": "8d61fced0923565ad225dc7dbaaa8c90df83b1b1dba458c245f8569ce47b2bae",
+      "native/Wire/BatchWriter.cs": "fe450480b5bb98b593fc78cd77b183dc158ea0798b3328663997a75ad16129bd",
+      "native/Wire/DecodeSession.cs": "46b795120d65c1ec6b5f34fb9dc4e2ef8ce4ad624e4016ada2a27ddc3cc175eb",
+      "native/Wire/Primitive.cs": "7f79f7af51032e6f7a875846c400e0de0cd77e2fded52fd9a61a9663e4458789",
+      "native/Wire/RecordEncoder.cs": "96ef3851f74262bae145daa9655afb3d3ee1d47ac8428dfdfb2dee8d20d15235",
+      "native/Wire/WireFormat.cs": "976af5135ccecdfab4b5067deded91d226f8f747b4a5709637ed34abf337d13f"
+    }
+  }
+}
