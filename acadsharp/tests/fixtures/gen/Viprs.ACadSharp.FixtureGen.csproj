@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Writes the spike's DWG fixtures with ACadSharp's own DwgWriter, and
+       reads them back under the JIT to produce the oracle the NativeAOT
+       capture is compared against. It compiles the same Probe.cs the native
+       shim compiles, so a JIT/AOT difference cannot come from two versions of
+       the probe. -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>fixturegen</AssemblyName>
+    <RootNamespace>Viprs.ACadSharp.FixtureGen</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <NoWarn>$(NoWarn);CS0618;CS0162</NoWarn>
+    <!-- The harness calls DecodeSession.NextBatch, which takes the caller's
+         buffer as a byte* because that is what the export does. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Whatever the shipped library runs with, because this is the oracle for
+         it. native/Viprs.ACadSharp.Native.csproj sets the same value and
+         ADR 0001 records why it is load-bearing there. The two are held
+         together by tests/test_fixturegen_globalization.py, since flipping
+         either leaves shim_sha256 byte-identical and nothing else would
+         notice. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../../native/Probe.cs" />
+    <!-- The same adapter sources the native shim compiles, for the same
+         reason Probe.cs is shared: a difference between what the corpus
+         records and what the shared library does must come from the runtime,
+         never from two copies of the flattener. -->
+    <Compile Include="../../../native/Abi.cs" />
+    <Compile Include="../../../native/Adapter/**/*.cs" />
+    <Compile Include="../../../native/Sources/**/*.cs" />
+    <Compile Include="../../../native/Wire/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(AcadSharpProject)' != ''">
+    <ProjectReference Include="$(AcadSharpProject)" />
+  </ItemGroup>
+
+  <Target Name="RequireAcadSharpProject" BeforeTargets="BeforeBuild">
+    <Error
+      Condition="'$(AcadSharpProject)' == ''"
+      Text="AcadSharpProject is not set. Build through acadsharp/build_acadsharp.py, which reads acadsharp/VERSION, fetches the pinned source and passes -p:AcadSharpProject." />
+  </Target>
+
+</Project>

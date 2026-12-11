@@ -105,6 +105,45 @@ def patch_fpdfview_h(pdfium_dir: Path) -> None:
     print("Applied: fpdfview.h -> unconditional FPDF_EXPORT")
 
 
+def patch_fx_unicode_to_array(pdfium_dir: Path) -> None:
+    """Rewrite fx_unicode.cpp's std::to_array tables back to plain arrays.
+
+    From chromium/82xx ``core/fxcrt/fx_unicode.cpp`` builds its 65536-entry
+    tables with ``std::to_array<uint16_t>({...})``. The static pass compiles
+    against the system libstdc++, and Chromium's clang turns libstdc++'s
+    ``__to_array`` over a 65536-element pack into a zero-length array, so
+    the table is not a constant expression and the build stops (#184).
+    Base mode runs before both passes, so the shared .so gets the plain
+    arrays too, which is harmless. This puts each table back in the form 8085 used,
+    ``constexpr uint16_t NAME[] = {...};`` read through ``std::size(NAME)``.
+    The bytes are the same; only the container type changes.
+    """
+    cpp = pdfium_dir / "core" / "fxcrt" / "fx_unicode.cpp"
+    if not cpp.exists():
+        print(f"WARNING: {cpp} not found — skipping")
+        return
+
+    text = cpp.read_text()
+    decl = re.compile(
+        r"constexpr auto (\w+) = std::to_array<uint16_t>\(\{\n(.*?)\n\}\);",
+        re.S,
+    )
+    names = decl.findall(text)
+    if not names:
+        print("fx_unicode.cpp has no std::to_array tables — skipping")
+        return
+
+    text = decl.sub(r"constexpr uint16_t \1[] = {\n\2\n};", text)
+    for name, _ in names:
+        text = re.sub(rf"\b{name}\.size\(\)", f"std::size({name})", text)
+    if "std::to_array" in text:
+        # A table upstream spelled differently would be left half-patched
+        # and fail later inside a 30-minute docker build. Say so here.
+        sys.exit(f"fx_unicode.cpp still uses std::to_array after the rewrite: {cpp}")
+    cpp.write_text(text)
+    print(f"Applied: fx_unicode.cpp -> plain arrays ({', '.join(n for n, _ in names)})")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Apply PDFium linux patches.")
     parser.add_argument("pdfium_dir", nargs="?", default=".", help="PDFium source dir")
@@ -128,6 +167,7 @@ def main() -> None:
 
     if args.mode in ("base", "all"):
         patch_fpdfview_h(pdfium_dir)
+        patch_fx_unicode_to_array(pdfium_dir)
     if args.mode in ("shared", "all"):
         patch_build_gn_shared(pdfium_dir)
 

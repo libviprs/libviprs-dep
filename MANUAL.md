@@ -2,13 +2,13 @@
 
 A man-page-style reference for the libviprs-dep build tooling. For
 narrative overview and download links, see
-[`pdfium/README.md`](pdfium/README.md) and the
-[repo top-level README](README.md).
+[`pdfium/README.md`](pdfium/README.md), [`zstd/README.md`](zstd/README.md)
+and the [repo top-level README](README.md).
 
 ```
 NAME          libviprs-dep-build — compile pre-built native dependencies for libviprs
 SECTION       1 (User Commands)
-UPDATED       2026-04-20
+UPDATED       2026-08-27
 ```
 
 ---
@@ -18,6 +18,15 @@ UPDATED       2026-04-20
 **build_pdfium.py** — build PDFium shared libraries and static archives for
 Linux (glibc), musl/Alpine, and macOS from source inside Docker, and
 optionally publish them as GitHub Releases on `libviprs/libviprs-dep`.
+
+**build_zstd.py** — the same, for the zstd compression library.
+
+**build_qpdf.py** — the same, for qpdf (library and CLI), shipped as a test-time PDF validator. See [`qpdf/README.md`](qpdf/README.md).
+
+Everything from **OPTIONS** through **TROUBLESHOOTING** below describes
+`build_pdfium.py`. zstd's driver shares the CLI shape and the archive
+conventions but almost none of the machinery; see [**ZSTD**](#zstd) for
+what it does differently and why it needs so much less.
 
 ## SYNOPSIS
 
@@ -29,11 +38,20 @@ python3 pdfium/build_pdfium.py VERSION
                                [--mem-per-build MB]
                                [--upload]
                                [--output-dir DIR]
+
+python3 zstd/build_zstd.py [VERSION]
+                           [--arch {amd64,arm64}]
+                           [--platform PLATFORM [PLATFORM ...]]
+                           [--parallel]
+                           [--upload]
+                           [--output-dir DIR]
 ```
 
 `VERSION` is a PDFium chromium branch number (e.g. `7725`). It is
 resolved to `origin/chromium/VERSION` at
-`https://pdfium.googlesource.com/pdfium/`.
+`https://pdfium.googlesource.com/pdfium/`. For `build_zstd.py` it is an
+upstream zstd release (e.g. `1.5.7`) and is optional — omitted, it comes
+from `zstd/VERSION`.
 
 ## DESCRIPTION
 
@@ -263,13 +281,43 @@ pdfium/
 │   └── musl.py                # musl/Alpine patch script (accepts --mode)
 └── tests/                     # pytest suite for pure-function logic
 
+qpdf/
+├── build_qpdf.py              # entry point
+├── VERSION                    # qpdf release the archives ship
+├── bin/                       # default output directory (gitignored)
+├── scripts/
+│   └── verify_archive.sh      # invariant check run over every packaged .tgz
+└── tests/                     # pytest suite and the good/corrupt PDF fixtures
+
+zstd/
+├── build_zstd.py              # entry point
+├── VERSION                    # zstd release the archives ship
+├── bin/                       # default output directory (gitignored)
+├── scripts/
+│   └── verify_archive.sh      # invariant check run over every packaged .tgz
+└── tests/                     # pytest suite, including the CI-coverage guards
+
 .github/workflows/
 ├── build.yml                  # manual-dispatch build of an arbitrary chromium branch
-├── ci.yml                     # lint + tests on PRs / pushes to main
-└── release.yml                # fires on push to `release`, fans out to
-                               # 4 ubuntu-latest + 1 macos-15 jobs, each
-                               # uploading to pdfium-<VERSION> via --upload
+├── ci.yml                     # lint + tests on every push; discovers its own
+                               # paths, so a new dependency directory is covered
+                               # without editing it
+├── release.yml                # fires on push to `release`, fans out to
+│                              # 4 ubuntu-latest + 1 macos-15 jobs, each
+│                              # uploading to pdfium-<VERSION> via --upload
+├── release-zstd.yml           # same trigger, zstd's own matrix: 4
+│                              # ubuntu-latest + 2 macos-15 jobs, each
+│                              # verifying before it uploads
+└── release-qpdf.yml           # same trigger, qpdf's matrix: 2 ubuntu-latest
+                               # + 1 macos-15 job, each verifying before it
+                               # uploads the archive and its .sha256
 ```
+
+`ci.yml` deliberately names no dependency directory: `ruff check .`,
+a bare `pytest` (there is no `testpaths` in `pyproject.toml`), and
+`git ls-files '*.sh' | xargs shellcheck`. `zstd/tests/test_ci_coverage.py`
+fails if any of those three is narrowed back to a hardcoded path, which
+is how `zstd/` would otherwise have landed entirely unchecked.
 
 Each patch script is copied into the Docker build context as
 `platform.py` before being invoked with `--mode base` (for the static
@@ -414,6 +462,129 @@ To publish a new version: open a PR that bumps `pdfium/VERSION` against
 job posts the release URL and per-job statuses to the workflow run's
 summary page.
 
+### Cutting a zstd release
+
+zstd has its own workflow, `.github/workflows/release-zstd.yml`, on
+the same `release`-branch trigger plus `workflow_dispatch`. It is a
+separate file because `release.yml` is pdfium-shaped throughout, and
+because a zstd flake should not colour a pdfium release run red.
+
+- `resolve-version` reads `zstd/VERSION` and then asks
+  `build_zstd.source_sha256` for the pinned digest. A version with no
+  `SOURCE_SHA256` entry fails here, before any build job starts, and
+  fails red rather than being skipped.
+- `create-release` creates `zstd-<VERSION>`, with notes from
+  `build_zstd.release_notes` so a release cut by CI reads the same as
+  one cut by a local `--upload`.
+- Four `ubuntu-latest` jobs cover `{linux, musl} × {amd64, arm64}`.
+  Each cell builds inside a container of the *target* architecture, so
+  the arm64 pair registers QEMU first and builds under emulation.
+- Two `macos-15` jobs build the mac slices natively. The runners are
+  Apple Silicon; the x86_64 slice is selected with
+  `CMAKE_OSX_ARCHITECTURES` and its smoke test links without running,
+  which `build_zstd.py` already handles.
+- Every job runs `zstd/scripts/verify_archive.sh` over its own archive
+  between the build and the upload. `--upload` is deliberately not
+  passed to the driver in CI: it would publish before the verifier ran.
+
+No zstd release has been cut yet. Because the first publish of an
+already-committed version changes no file, dispatch the workflow by
+hand rather than pushing something to `release` to trigger it.
+
+### Cutting an acadsharp release
+
+acadsharp has its own workflow too, `.github/workflows/release-acadsharp.yml`,
+on the same `release`-branch trigger plus `workflow_dispatch`. Same
+reason as zstd: `release.yml` is pdfium-shaped throughout, and one
+dependency's flake should not colour another's release run red.
+
+- `resolve-version` reads `acadsharp/VERSION`, hands it to
+  `build_acadsharp.split_version` so an empty or malformed file fails
+  there, and asks `build_acadsharp.source_sha256` for the pinned digest
+  of the upstream half. It then checks `acadsharp/native/global.json`
+  names an `sdk.version` and proves that SDK installs, with
+  `actions/setup-dotnet` reading the same file. A bad pin of any of
+  those three kinds dies in this one job rather than on five claimed
+  runners.
+- `create-release` creates `acadsharp-<VERSION>`, not marked as a
+  pre-release, so `gh release view` without a tag still resolves it the
+  way it does for pdfium and zstd. It carries
+  a notes preamble generated from `acadsharp/VERSION`,
+  `acadsharp/native/global.json`, `acadsharp/include/viprs_acadsharp.h`
+  and `acadsharp/build_acadsharp.py`. Nothing version-bearing is typed
+  into the workflow, so bumping a pin cannot leave the release page
+  stating the old one.
+- Four container cells cover `{linux, musl} × {x64, arm64}`, and one
+  `macos-15` job builds the mac slice with the pinned SDK installed on
+  the runner. Each cell carries both words for its architecture, because
+  there are two: the driver's CLI takes `--arch amd64|arm64` like
+  `build_zstd.py` and `build_pdfium.py`, while the archive name and
+  `verify_archive.sh`'s third argument take `x64|arm64`. The cell spells
+  out both rather than leaning on the driver's `ARCH_ALIASES` to convert,
+  so a cell that would build one target and upload another under a name
+  the build never produced is something a test can see.
+  Nothing is emulated: ADR 0001 measured a cross-architecture
+  publish producing the object file and then failing at the native link,
+  and the .NET runtime documents `qemu-user-static` as unsupported, so
+  arm64 cells take `ubuntu-24.04-arm` instead. `fail-fast` is off.
+- Every cell runs `acadsharp/scripts/verify_archive.sh` over its own
+  archive, with the cell's platform and cpu passed in, between the build
+  and the upload. `--upload` is deliberately not passed to the driver:
+  it would publish before the verifier ran.
+- Each cell passes `--version` as well, so a dispatched `version` input
+  reaches the build and not just the tag. Without it an override would
+  publish archives built from the committed `acadsharp/VERSION` under a
+  different tag, with `LINKINFO.json` and the release page disagreeing.
+- `release-notes` runs whatever happened above. It downloads whatever
+  actually reached the release, hashes each asset, reads
+  `static_certified` and the Rust triple out of each archive's
+  `metadata/LINKINFO.json`, and rewrites the release body with a row per
+  archive. Every target that did not publish gets a line naming the job
+  that should have produced it, because a release that quietly ships four
+  of five is worse than one that ships four and says so.
+- It also reads each archive's `artifact_version` and refuses any that is
+  not the version being published, or that records none at all. The notes
+  go up first, then the offending assets come off the release, then the
+  run fails. An archive that disagrees with its own tag is worse than a
+  missing one because it looks right.
+
+`acadsharp-3.7.1-viprs.3` is cut, with all five archives on it,
+`acadsharp-latest` points at it, and `acadsharp/README.md` links them.
+`viprs.2` was never cut, because wire version 3 landed first. The next
+revision gets dispatched by hand, for the same reason zstd's has to be:
+publishing an already-committed version changes no file, so there is
+nothing to push at `release`.
+
+Three things go with cutting one, and the workflow does none of them.
+
+- The shim revision only means something if somebody moves it, and for
+  one campaign nobody did: seven flattener changes landed on a published
+  `viprs.1`. `SHIM_DIGESTS` in `acadsharp/build_acadsharp.py` records
+  which shim each version is, and
+  `acadsharp/tests/test_acadsharp_version.py` holds the tree against the
+  row for the version in `VERSION`, so a change under `native/` is red
+  until the revision moves and its row lands. A row whose tag exists is
+  frozen. Nothing else would catch it: the workflow uploads with
+  `--clobber` and says re-running is safe, and `acadsharp-rs`'s
+  `COMPAT.toml` globs `3.7.1-viprs.*`.
+- `acadsharp/README.md`'s Downloads table is the previous release until
+  the new one exists, and it says so in as many words. Recut it from
+  what `release-notes` writes when the run finishes: five URLs and five
+  digests, and the paragraph saying the pinned tag is not cut yet comes
+  out with them.
+- A warning about a broken archive stays in `acadsharp/README.md` and
+  `acadsharp/docs/LINKINFO.md` until the release that fixes it is up, and
+  not before, because `LINKINFO.md` ships inside the archive and a consumer
+  holding the broken one has nothing else to read. `viprs.1`'s mac archive
+  (#95) was the case: its warnings came out once `viprs.3`'s mac archive
+  was on the page (#183).
+
+To try the whole thing without committing to a version, dispatch it with
+the `version` input set to a throwaway (`3.7.1-viprs.0`, say). It needs a
+`SOURCE_SHA256` entry for its upstream half like any other version, and
+it publishes to `acadsharp-3.7.1-viprs.0`, which is then deleted with
+`gh release delete acadsharp-3.7.1-viprs.0 --cleanup-tag`.
+
 ## ARTIFACT LAYOUT
 
 Each `.tgz` extracts to a self-contained directory:
@@ -482,6 +653,619 @@ binaries.
 | glibc (Debian, Ubuntu, …) | `pdfium-linux-*` | |
 | musl (Alpine, distroless musl) | `pdfium-musl-*` | Loading a glibc `.so` from a musl process fails at `dlopen` |
 | macOS | `pdfium-mac-*` (not in default matrix) | Use `--platform mac` to build |
+
+## ZSTD
+
+`build_zstd.py` publishes the same shape of artifact as
+`build_pdfium.py` — one archive per `(platform, arch)`, each carrying a
+static archive *and* a shared library — from a library that needs almost
+none of PDFium's machinery.
+
+### How it differs from build_pdfium.py
+
+| | `build_pdfium.py` | `build_zstd.py` |
+| --- | --- | --- |
+| Source | `gclient sync` of a Chromium-style checkout | one pinned release tarball, sha256 checked before anything compiles |
+| Build system | GN + two `ninja` passes (static, then shared) | one CMake configure; `ZSTD_BUILD_STATIC` and `ZSTD_BUILD_SHARED` are both on, so both libraries come out of a single pass |
+| Container arch | always amd64, cross-compiling to the target | pinned to the *target* arch, emulated when that is foreign |
+| Patches | per-platform patch scripts | none — upstream builds as-is |
+| Memory gating | `--mem-per-build` against the daemon's `MemTotal` | none; peak RSS is a few hundred MB |
+| Wall time | 20–40 min per combo | 1–2 min native, ~5–10 min emulated |
+| Version source | chromium branch, required on the CLI | `zstd/VERSION`, CLI argument optional |
+
+Pinning the container to the target architecture is what buys most of
+the simplicity: there is no cross toolchain, no sysroot, and the smoke
+test at the end of the build *runs* the library it just produced instead
+of merely linking it. PDFium can't do this — a QEMU-emulated 30-minute
+Chromium build is not a trade anyone would take — but for a library this
+size the emulation costs minutes.
+
+### Options
+
+**`VERSION`**
+
+:   Upstream zstd release, e.g. `1.5.7`. Optional; defaults to the
+    contents of `zstd/VERSION`. A version with no entry in
+    `SOURCE_SHA256` (in `build_zstd.py`) is refused rather than
+    downloaded unverified.
+
+**`--platform {linux,musl,mac} [...]`**
+
+:   Target platform(s). Default matrix is `{linux, musl} × {amd64,
+    arm64}`. `mac` is excluded from the default because there is no
+    macOS container image; it builds natively with CMake on a macOS
+    host and needs no Docker at all.
+
+**`--arch {amd64,arm64}`**, **`--parallel`**, **`--upload`**,
+**`--output-dir DIR`**
+
+:   As `build_pdfium.py`. `--arch` takes the same aliases
+    (`x86_64`, `x64`, `aarch64`). There is no `--mem-per-build`.
+
+### Artifact layout
+
+```
+zstd-<platform>-<cpu>/
+├── lib/
+│   ├── libzstd.a                 # static archive, position-independent
+│   ├── libzstd.so -> libzstd.so.1.5.7        # .dylib chain on mac
+│   ├── libzstd.so.1 -> libzstd.so.1.5.7
+│   ├── libzstd.so.1.5.7
+│   ├── pkgconfig/libzstd.pc      # prefix=${pcfiledir}/../..
+│   └── cmake/zstd/*.cmake        # find_package(zstd) support
+├── include/                      # zstd.h, zstd_errors.h, zdict.h
+├── cmake-args.txt                # the CMake configure flags used
+└── LICENSE                       # zstd's own BSD-3-Clause licence
+```
+
+`cmake-args.txt` is zstd's answer to `args.gn`: the exact flags that
+produced the binaries, next to the binaries. The `LICENSE` here is
+upstream zstd's, taken from the source tarball.
+
+### Verification
+
+`zstd/scripts/verify_archive.sh <tgz>` runs over the packaged tarball
+and is called by `build_zstd.py` on every archive it produces — before
+`--upload` can publish it, so verification isn't something only CI does.
+It enforces:
+
+1. One top-level directory, named to match the tarball, with the full
+   layout above present.
+2. `libzstd.a` has fat-archive magic (`!<arch>`, never `!<thin>`), is
+   large enough to be real, holds at least ten objects, and carries a
+   symbol index that **defines** `ZSTD_compress`, `ZSTD_decompress`,
+   `ZSTD_versionNumber`, `ZSTD_createCCtx` and `ZDICT_trainFromBuffer`.
+3. Every object inside `libzstd.a`, and the shared library, is built for
+   the architecture the filename claims — read straight out of the ELF
+   `e_machine` / Mach-O `cputype` fields, so an arm64 archive can be
+   checked on an x64 runner with no cross binutils installed.
+4. The shared library is `ET_DYN` / `MH_DYLIB` and exports the public
+   API — not an executable, not a stray relocatable object.
+5. `libzstd.pc` is relocatable and carries no build-machine paths.
+
+Separately, the build itself compiles a compress/decompress round-trip
+against the staged libraries and runs it, asserting
+`ZSTD_versionString()` matches `VERSION`. That is the check only the
+build host can make: verification proves the tarball is well-formed,
+execution proves the code works.
+
+### Consuming the artifacts
+
+`zstd-sys` links a prebuilt library when built with its `pkg-config`
+feature or with `ZSTD_SYS_USE_PKG_CONFIG=1` in the environment, and the
+shipped `libzstd.pc` resolves relative to itself:
+
+```bash
+tar xzf zstd-linux-x64.tgz
+export PKG_CONFIG_PATH="$PWD/zstd-linux-x64/lib/pkgconfig"
+pkg-config --modversion libzstd     # 1.5.7
+```
+
+Linking the static archive by hand needs `-pthread`, because the library
+is built with `ZSTD_MULTITHREAD_SUPPORT=ON` (matching distro packages
+and zstd's own release binaries):
+
+```bash
+cc main.c -I zstd-linux-x64/include zstd-linux-x64/lib/libzstd.a -pthread -o main
+```
+
+### Examples
+
+```bash
+# Default matrix, version from zstd/VERSION
+python3 zstd/build_zstd.py
+
+# One combo, for iterating
+python3 zstd/build_zstd.py --platform musl --arch arm64
+
+# macOS, on a macOS host (no Docker involved)
+python3 zstd/build_zstd.py --platform mac --arch arm64
+
+# Everything at once, then publish what passed verification
+python3 zstd/build_zstd.py --parallel --upload
+```
+
+### Troubleshooting
+
+**`No pinned source hash for zstd <version>`**
+
+:   `zstd/VERSION` was bumped without adding the new tarball's sha256 to
+    `SOURCE_SHA256` in `build_zstd.py`. Add it; the build will not
+    download a tarball it can't check.
+
+**`exec format error` or a build that hangs on the first `RUN`**
+
+:   The daemon has no binfmt handler for the target architecture. Docker
+    Desktop ships one; on a bare Docker Engine install
+    `docker run --privileged --rm tonistiigi/binfmt --install all` once.
+
+**`smoke: linked zstd is X, expected Y`**
+
+:   The staged headers and the staged library disagree, which means a
+    stale build directory got reused. The build normally rebuilds from
+    scratch (`--no-cache`); if you are iterating by hand, remove the
+    workspace under `<output-dir>/workspace-*` first.
+
+## ACADSHARP
+
+`build_acadsharp.py` publishes one archive per `(platform, cpu)` like the
+other two, but what is inside is different in kind: ACadSharp is a C#
+library, and the artifact is a .NET NativeAOT shim exposing a
+VIPRS-owned C ABI. A consumer links it with no .NET installed anywhere.
+
+### How it differs from the other two
+
+| | `build_zstd.py` | `build_acadsharp.py` |
+| --- | --- | --- |
+| Source | one pinned release tarball | a pinned *generated* GitHub tarball plus a pinned submodule commit, because `src/CSUtilities` is a submodule and generated tarballs never carry one |
+| Build system | CMake | `dotnet publish -p:PublishAot=true`, with ILC linking through clang |
+| Container arch | pinned to the target, emulated when foreign | pinned to the target, **never** emulated: .NET does not support QEMU and the SDK ships no cross toolchain, so a foreign cell needs a runner of that architecture |
+| Base image | `debian:bookworm-slim` / `alpine:3.20` | the same two, with the SDK installed by `dotnet-install.sh`; there is no bookworm SDK image and the stock one is noble, whose output needs GLIBC_2.38 |
+| Manifests | `cmake-args.txt` | `metadata/LINKINFO.json` and `metadata/BUILDINFO.json`, which `acadsharp-rs`'s `build.rs` parses |
+| mac | builds natively with CMake | builds natively with the SDK; NativeAOT cannot cross-compile to macOS at all, so `macos-15` is the only way to produce that cell |
+
+### The matrix, and it is five cells
+
+| archive | .NET runtime identifier | Rust triple in `LINKINFO.json` |
+| --- | --- | --- |
+| `acadsharp-linux-x64.tgz` | `linux-x64` | `x86_64-unknown-linux-gnu` |
+| `acadsharp-linux-arm64.tgz` | `linux-arm64` | `aarch64-unknown-linux-gnu` |
+| `acadsharp-musl-x64.tgz` | `linux-musl-x64` | `x86_64-unknown-linux-musl` |
+| `acadsharp-musl-arm64.tgz` | `linux-musl-arm64` | `aarch64-unknown-linux-musl` |
+| `acadsharp-mac-arm64.tgz` | `osx-arm64` | `aarch64-apple-darwin` |
+
+The default matrix is the first four. `mac` is reachable with `--platform
+mac --arch arm64` on a macOS host and is excluded from the default for
+the same reason it is in the other two drivers: there is no macOS
+container image. There is no Windows cell and there will not be one.
+
+### Options
+
+**`--platform {linux,musl,mac} [...]`**, **`--arch {amd64,arm64}`**,
+**`--parallel`**, **`--upload`**, **`--output-dir DIR`**
+
+:   As `build_zstd.py`, including the `x86_64`/`x64`/`aarch64` aliases.
+
+**`--target RID`**
+
+:   A .NET runtime identifier, repeatable, as an alias for the cell.
+
+**`--version VERSION`**
+
+:   The artifact version to build, e.g. `3.7.1-viprs.2`. Defaults to the
+    contents of `acadsharp/VERSION`, which is the usual case. The release
+    workflow passes its `workflow_dispatch` override here, so the
+    archives, the tag, the release notes and `artifact_version` in
+    `LINKINFO.json` all agree on one number; without it a dispatch
+    override tagged one version and shipped another. It also makes the
+    throwaway pre-release G1.5 has to cut reachable without committing a
+    version bump and reverting it. The version carries two numbers
+    (upstream plus shim revision) and both reach the manifest.
+
+**`--plan`**
+
+:   Print the cells, their runtime identifiers, their triples and the
+    `dotnet publish` commands, then stop. Runs no container.
+
+### Artifact layout
+
+```
+acadsharp-<platform>-<cpu>/
+├── lib/
+│   ├── libacadsharp_native.so       # .dylib on mac
+│   ├── libacadsharp_native.a        # only where the static smoke certified it
+│   └── libacadsharp_native_init.a   # one object: the runtime's static initialiser
+├── include/
+│   └── viprs_acadsharp.h         # the frozen C ABI, byte-identical to the repo's
+├── docs/
+│   ├── ABI.md                    # what the calls mean: ownership, threading, errors
+│   ├── WIRE.md                   # the batch stream, defined nowhere else
+│   └── LINKINFO.md               # every LINKINFO.json field, and the linking recipe
+├── metadata/
+│   ├── LINKINFO.json             # the consumer contract
+│   ├── BUILDINFO.json            # what produced the binaries
+│   └── CHECKSUMS.txt             # sha256 of every other file in the archive
+├── LICENSES/
+│   ├── ACadSharp-LICENSE         # MIT, Copyright (c) 2021 Albert Domenech
+│   └── THIRD_PARTY_NOTICES       # the .NET runtime and every restored package
+└── README.md
+```
+
+The three documents under `docs/` are the point of the archive shipping
+anything but binaries. They are byte-identical to `acadsharp/docs/` in
+this repository, and between them plus the header they are meant to be
+enough to write a consumer with no access to this repository at all. If
+you find yourself opening `build_acadsharp.py` to settle what something
+means, that is a defect in `docs/` worth reporting as one.
+
+`LINKINFO.json` is the one to read. It carries the Rust triple, the ABI
+and wire versions, the header's sha256 and its first eight bytes as the
+fingerprint `viprs_acad_abi_fingerprint()` returns, and the link facts
+measured on that target. `docs/LINKINFO.md` is its specification: every
+field, its type, whether it is optional, and what a build script does
+with it.
+
+The two linking modes have separate fields, because they measure
+different things and a consumer cannot tell which it is holding
+otherwise:
+
+| field | when | what |
+| --- | --- | --- |
+| `shared_system_libraries` | always | the shared library's own `NEEDED` list, libc and the loader dropped |
+| `static_library` | certified only | the merged archive |
+| `static_init_library` | certified only | one object, the runtime's static initialiser |
+| `static_system_libraries` | certified only | what the static link needed |
+| `static_link_args` | certified only | extra flags that link needed, normally empty |
+
+The four `static_*` fields are present together when `static_certified`
+is `true` and absent together when it is `false`. Absent, not empty: an
+empty string is a path and an empty list is a measurement of none, and
+neither means "not measured". `static_certified` is written by the driver
+and only when the static smoke linked **and ran** on that target;
+shared-only is a recorded outcome, not a failure.
+
+Nothing puts `NativeAOT_StaticInitialization` in `static_link_args`. That
+symbol does not exist in .NET 10: linking with `--require-defined` for it
+fails outright, and without it the link succeeds and the binary matches
+the JIT oracle. Nothing puts any other symbol-forcing flag there either,
+for a different and larger reason, in the next section.
+
+### Verification
+
+`acadsharp/scripts/verify_archive.sh <tgz> [platform] [cpu]` runs over
+the packaged tarball, and `build_acadsharp.py` runs it on every archive
+it produces before calling one done. It enforces:
+
+1. One top-level directory named after the tarball, with the full layout
+   above present, `docs/ABI.md`, `docs/WIRE.md` and `docs/LINKINFO.md`
+   included. Those three are refused as hard as a missing library: the
+   wire format and the manifest schema are defined in them and nowhere
+   else, so an archive without them is one a consumer has to read this
+   repository to use.
+2. `CHECKSUMS.txt` covers every other file and every digest matches. A
+   file nobody listed is as much a defect as a wrong digest.
+3. Both manifests parse and carry every frozen field.
+4. `abi_header_sha256` is the hash of the header shipped beside it, and
+   `abi_fingerprint` is that hash's first eight bytes.
+5. Every library is the architecture the filename claims, is the right
+   kind of object, is not truncated, and **exports every entry point the
+   shipped header declares**. The ELF and Mach-O symbol tables are walked
+   out of the bytes rather than through `nm`, because GNU `nm` cannot
+   read Mach-O, macOS `nm` cannot read ELF, and a check that skips itself
+   when the tool cannot read the file is not a check.
+6. A static archive is `!<arch>`, never a GNU thin one, and holds no two
+   members of the same name. Duplicates link today only because the
+   linker takes the first definition it finds, and they make
+   `--whole-archive` on that file impossible.
+7. `libacadsharp_native_init.a` holds exactly one small object and
+   defines the initialiser the consumer's `--whole-archive` pulls in.
+8. `static_certified: true` is held to an archive that links **and runs**
+   here, whenever the host can build for that target, and to the cargo
+   recipe above when the host has cargo. Linking alone cannot tell a
+   working archive from a broken one: without its initialiser the link
+   is clean and the binary aborts at the first call, which is exit 134.
+9. The `__modules` section of the static archive carries
+   `SHF_GNU_RETAIN`, so a linker that defaults to `-z start-stop-gc`
+   cannot collect the runtime's module table. This one reads the
+   archive rather than linking it, so unlike 8 it runs for every target
+   on every host, which is the point: the targets a host cannot link for
+   are exactly the ones nothing else checks. `LINKINFO.md` has the
+   mechanism.
+
+It needs `python3`, which parses the manifests and the checksums; a
+missing interpreter is a refusal rather than a skipped check.
+
+Separately, the build itself compiles a program that `dlopen`s the staged
+library, resolves every entry point by bare name and compares the live
+`viprs_acad_abi_fingerprint()` against the header's hash. That is the
+check only the build host can make.
+
+### Consuming the artifacts
+
+Shared, which is the easy one:
+
+```bash
+tar xzf acadsharp-linux-x64.tgz
+cc main.c -I acadsharp-linux-x64/include \
+   -L acadsharp-linux-x64/lib -lacadsharp_native -o main
+```
+
+Static needs the initialiser archive, whole and first:
+
+```bash
+cc main.c -I acadsharp-linux-x64/include \
+   -Wl,--whole-archive acadsharp-linux-x64/lib/libacadsharp_native_init.a \
+   -Wl,--no-whole-archive acadsharp-linux-x64/lib/libacadsharp_native.a \
+   -lm -o main
+```
+
+That link uses whatever `cc` defaults to, which on every platform this
+publishes for is GNU ld. Add `-fuse-ld=lld` and you are on a linker that
+defaults to `-z start-stop-gc`, and if the archive predates the
+`SHF_GNU_RETAIN` fix you will get `undefined symbol: __start___modules`.
+A current archive needs nothing; `LINKINFO.md` explains why, under "The
+module table, `--gc-sections`, and why you need no flag for it".
+
+`libacadsharp_native_init.a` holds one object: the runtime's static
+initialiser, which lives in `.init_array` and **defines no symbol anyone
+references**. Link it as an ordinary archive and the linker leaves it
+out, the link succeeds, and the binary aborts on the first call into the
+library. Put it after the main archive and the link fails on
+`RhRegisterOSModule`.
+
+### Consuming from Rust
+
+Read `metadata/LINKINFO.json` rather than guessing: match its `target`
+against `TARGET`, check `abi_version`, `wire_version` and
+`abi_fingerprint` against the generated bindings, then, from a `-sys`
+crate's build script:
+
+```
+cargo:rustc-link-search=native=<archive>/lib
+cargo:rustc-link-lib=static:-bundle,+whole-archive=acadsharp_native_init
+cargo:rustc-link-lib=static:-bundle=acadsharp_native
+cargo:rustc-link-lib=<each static_system_libraries entry>
+```
+
+in that order, or, for the shared library, `cargo:rustc-link-lib=
+acadsharp_native` plus one `cargo:rustc-link-lib` per
+`shared_system_libraries` entry.
+
+All three modifiers are load-bearing. `+whole-archive` on the init
+archive because nothing references what is in it. `-bundle` on **both**,
+because with the default `+bundle` rustc packs a static native library
+into the `-sys` crate's rlib, and that rlib lands on the link line before
+the whole-archived init archive: the linker reads left to right, has no
+reason to pull the runtime object defining `RhRegisterOSModule` while it
+is at the rlib, and cannot go back for it afterwards. And the init
+archive first, because it is the one with the dangling references.
+
+**Do not express any of this as `cargo:rustc-link-arg`.** Cargo does not
+treat the directives alike. `rustc-link-search` and `rustc-link-lib`
+travel to the link line of everything that depends on the emitting
+crate; `rustc-link-arg` binds to that package's own targets and goes no
+further. A requirement written as an argument therefore reaches the
+`-sys` crate's own tests and examples, stays green there, and is missing
+from every binary that depends on it. That is why the initialiser ships
+as `static_init_library` and is pulled in with `static:+whole-archive`
+rather than forced with `-Wl,-u,<symbol>`, and why `static_link_args` is
+normally empty: anything in it has to be applied by the final binary's
+own package, not by a dependency.
+
+Worked, as a `-sys` crate's `build.rs`. The crate needs
+`links = "acadsharp_native"` in its `Cargo.toml`, or cargo will not pass
+this metadata to dependents at all, and `static = []` in its
+`[features]` table, or the `cfg!(feature = "static")` below warns
+`unexpected_cfgs` and always takes the shared branch:
+
+```rust
+use std::path::PathBuf;
+
+// The schema this build script was written against. A manifest claiming
+// a higher one is refused rather than read optimistically: a field may
+// no longer mean what it meant, and the damage lands in somebody else's
+// binary at link time.
+const KNOWN_SCHEMA: u64 = 1;
+
+fn main() {
+    println!("cargo:rerun-if-env-changed=ACADSHARP_ARCHIVE");
+    let root = PathBuf::from(
+        std::env::var("ACADSHARP_ARCHIVE")
+            .expect("set ACADSHARP_ARCHIVE to an unpacked acadsharp-<platform>-<cpu>"),
+    );
+    let manifest = root.join("metadata").join("LINKINFO.json");
+    let link: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&manifest).unwrap()).unwrap();
+
+    let schema = link["schema_version"].as_u64().unwrap();
+    assert!(
+        schema <= KNOWN_SCHEMA,
+        "{} is schema_version {schema}, and this build script knows {KNOWN_SCHEMA}",
+        manifest.display()
+    );
+
+    let want = std::env::var("TARGET").unwrap();
+    assert_eq!(
+        link["target"].as_str().unwrap(),
+        want,
+        "this archive is not for the target being built"
+    );
+
+    // 16 lowercase hex digits, no 0x, big-endian: parse it, never compare
+    // the strings. The consumer checks this against
+    // viprs_acad_abi_fingerprint() at run time, before its first call.
+    let fingerprint =
+        u64::from_str_radix(link["abi_fingerprint"].as_str().unwrap(), 16).unwrap();
+    println!("cargo:rustc-env=ACADSHARP_ABI_FINGERPRINT={fingerprint}");
+    println!("cargo:rustc-env=ACADSHARP_ABI_VERSION={}", link["abi_version"]);
+    println!("cargo:rustc-env=ACADSHARP_WIRE_VERSION={}", link["wire_version"]);
+
+    println!("cargo:rustc-link-search=native={}", root.join("lib").display());
+
+    if cfg!(feature = "static") {
+        // Absent, not empty: on a target that certified nothing there is
+        // no static_library key at all, and no .a in the archive either.
+        assert!(
+            link["static_certified"].as_bool().unwrap_or(false),
+            "this archive ships shared-only; build without the static feature"
+        );
+        // A link argument cannot be carried to a dependent's link line, so
+        // there is nothing useful to do with one. Refuse rather than emit
+        // something that will be silently dropped.
+        assert!(
+            link["static_link_args"].as_array().unwrap().is_empty(),
+            "static_link_args is non-empty and a build script cannot deliver it"
+        );
+
+        // Order and both modifiers are load-bearing. See docs/LINKINFO.md.
+        println!(
+            "cargo:rustc-link-lib=static:-bundle,+whole-archive={}",
+            stem(&link["static_init_library"])
+        );
+        println!("cargo:rustc-link-lib=static:-bundle={}", stem(&link["static_library"]));
+        for lib in link["static_system_libraries"].as_array().unwrap() {
+            println!("cargo:rustc-link-lib={}", lib.as_str().unwrap());
+        }
+    } else {
+        println!(
+            "cargo:rustc-link-lib={}",
+            stem(&link["shared_library"])
+        );
+        for lib in link["shared_system_libraries"].as_array().unwrap() {
+            println!("cargo:rustc-link-lib={}", lib.as_str().unwrap());
+        }
+        // The shared library needs an rpath in the FINAL BINARY, and an
+        // rpath is a link argument, which `cargo:rustc-link-arg` binds to
+        // this package's own targets. So publish the directory as metadata
+        // and let the binary's build script turn it into the flag. The key
+        // name is the one `acadsharp-rs` publishes.
+        println!("cargo:lib_dir={}", root.join("lib").display());
+    }
+}
+
+/// `lib/libacadsharp_native_init.a` -> `acadsharp_native_init`,
+/// `lib/libacadsharp_native.dylib` -> `acadsharp_native`.
+///
+/// `strip_prefix`/`strip_suffix` rather than `trim_*_matches`, which strip
+/// every repeated occurrence: `liblibfoo.a` must be `libfoo`, not `foo`.
+fn stem(value: &serde_json::Value) -> String {
+    let path = value.as_str().expect("path");
+    let file = path.rsplit('/').next().unwrap_or(path);
+    let file = file.strip_prefix("lib").unwrap_or(file);
+    for ext in [".a", ".so", ".dylib"] {
+        if let Some(base) = file.strip_suffix(ext) {
+            return base.to_string();
+        }
+    }
+    file.to_string()
+}
+```
+
+`acadsharp/scripts/link_consumer_smoke.sh <unpacked-archive>` runs the
+same directives through a two-crate workspace and executes the binary,
+in whichever mode the archive certifies, and
+`acadsharp/scripts/verify_archive.sh` runs it too when the host can build
+for the archive's target: unconditionally for a static-certified archive,
+and for a shared-only one when `VIPRS_REQUIRE_LINK_TEST=1` is set — which
+`scripts/verify_archive_matched_host.sh` and the release lane both do.
+That copy hand-parses the manifest instead of pulling in `serde_json`,
+because it has to build offline inside a container, and it selects the
+mode from the manifest's `static_certified` rather than from a cargo
+feature, so what it runs is the same directives rather than exactly the
+block above.
+That is deliberate, and the block is not generated from the fixture: the
+fixture's hand-parsing is the worse thing to hand a reader. Instead
+`test_manual_recipe_directives_issue_127.py` holds the two to each other by
+what they emit, the set of `cargo:` directives that reach a dependent's link
+line, and not by the text of the source.
+
+The `cargo:lib_dir=` line in that shared branch is only half of the
+rpath, and the other half cannot go in a `-sys` crate's build script at
+all. A binary linked against the shared library needs an rpath, because
+cargo does not put a build script's `rustc-link-search` directory on the
+loader's path, and an rpath is a link argument: `cargo:rustc-link-arg`
+binds to the emitting package's own targets, so one emitted here reaches
+this crate's tests and never the binary. The route that does work is
+metadata. This package declares `links = "acadsharp_native"`, so
+
+    println!("cargo:lib_dir={}", root.join("lib").display());
+
+arrives in a dependent's build script as `DEP_ACADSHARP_NATIVE_LIB_DIR`,
+which is the key the shipped `acadsharp-rs` publishes, and the binary's
+own build script turns it into the flag:
+
+    println!("cargo:rerun-if-env-changed=DEP_ACADSHARP_NATIVE_LIB_DIR");
+    if let Ok(dir) = std::env::var("DEP_ACADSHARP_NATIVE_LIB_DIR") {
+        println!("cargo:rustc-link-arg=-Wl,-rpath,{dir}");
+    }
+
+That rpath is absolute: it is the unpacked archive's `lib/` on the build
+machine, so the binary stops loading if the archive moves. A consumer shipping
+a relocatable binary wants an `@loader_path`-relative rpath (on mac) instead.
+
+On the shared branch only. `lib/` holds the shared library and the static
+archives side by side and a bare `-l` prefers the shared one, so an rpath
+left on the static path produces a binary that was supposed to be
+self-contained, links, and runs correctly on the build machine by quietly
+using the `.so` next to it.
+
+`acadsharp/tests/link_consumer/` is that arrangement in two crates, and
+`build-mac` in the release workflow runs it against the tarball it is
+about to upload. It is the only thing in this repository that links a
+shared-only archive: the build's own shared smoke is `dlopen` on an
+absolute path, `dlopen` never consults the name a dylib records for
+itself, and `3.7.1-viprs.1` shipped a mac archive that no consumer could
+link because of it (#95).
+
+### Examples
+
+```bash
+# The four container cells, sequentially
+python3 acadsharp/build_acadsharp.py
+
+# One cell, for iterating
+python3 acadsharp/build_acadsharp.py --platform musl --arch arm64
+
+# macOS, on a macOS host (no Docker involved)
+python3 acadsharp/build_acadsharp.py --platform mac --arch arm64
+
+# What it would run, without running it
+python3 acadsharp/build_acadsharp.py --plan
+```
+
+### Troubleshooting
+
+**`no sha256 for ACadSharp <version>`** or **`no upstream commit`**
+
+:   `acadsharp/VERSION` was bumped without adding the tarball digest to
+    `SOURCE_SHA256` or the tag's commit to `SOURCE_COMMIT` in
+    `build_acadsharp.py`. `acadsharp_commit` is a frozen manifest field,
+    so a tag with no commit cannot be packaged at all.
+
+**`sha256 mismatch` on a tag that has not moved**
+
+:   `SOURCE_SHA256` pins a GitHub *generated* tarball, and GitHub does
+    not promise those stay byte-for-byte stable forever. The fix is to
+    vendor the tree, not to relax the check.
+
+**`<projitems> is missing. src/CSUtilities is a git submodule`**
+
+:   The source tree is the tarball without the submodule.
+    `ACadSharp.csproj` imports `CSMath.projitems` during evaluation, so
+    the failure lands before restore and never mentions submodules.
+
+**`the ABI smoke failed against the staged library`**
+
+:   The shim does not export every entry point `viprs_acadsharp.h`
+    declares. The message names the missing ones. The archive is still
+    written, for inspection; it is not shippable.
+
+**`unrecognised emulation mode: aarch64linux` during the publish**
+
+:   An x64 container was asked to publish for arm64. ILC produces the
+    object file and the native link then fails, because the SDK image
+    ships no cross binutils or sysroot. Run the cell on a runner of its
+    own architecture.
 
 ## TROUBLESHOOTING
 
@@ -626,6 +1410,7 @@ parallel matrix.
 ## SEE ALSO
 
 - [`pdfium/README.md`](pdfium/README.md) — build pipeline overview and download links
+- [`zstd/README.md`](zstd/README.md) — zstd build pipeline, version pin rationale, pkg-config consumption
 - [`README.md`](README.md) — repo top-level
 - [`.github/workflows/build.yml`](.github/workflows/build.yml) — CI workflow definition
 - [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — lint + test workflow
@@ -635,6 +1420,7 @@ parallel matrix.
 
 ## HISTORY
 
+- **zstd-1.5.7** (2026-08) — second dependency in the repo. Publishes `libzstd.a` + `libzstd.so`/`.dylib` per platform with a relocatable `libzstd.pc`, built in a container pinned to the target architecture rather than cross-compiled. CI stopped hardcoding `pdfium/` in the same cycle, so dependency directories are discovered rather than listed.
 - **pdfium-7725** (2026-04) — first release to ship both `libpdfium.so` and `libpdfium.a` per archive, and to include musl-linked variants (`pdfium-musl-x64.tgz`, `pdfium-musl-arm64.tgz`) in the default matrix. Interactive cancellation (`c` / `q`), retry-wrapped network steps, `--upload` append/replace semantics, partial-failure uploads, `complete_static_lib = true` for a non-empty `libpdfium.a`, `use_sysroot = false` for musl, and `gclient sync --jobs=8` to stop saturating Docker Desktop's DNS forwarder all landed in the same cycle. `mac` was removed from the default matrix after bblanchon/pdfium-binaries confirmed that mac builds require a macOS host.
 - **pdfium earlier** — glibc-only shared library releases.
 
