@@ -596,7 +596,6 @@ def staging_dir_name(plat, arch):
 
 
 def release_tag(version):
-    """Release tag derived from the version: zstd-1.6.0"""
     return f"zstd-{version}"
 
 

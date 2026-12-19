@@ -1,6 +1,6 @@
 # zstd
 
-Pre-compiled [zstd](https://github.com/facebook/zstd) libraries for [libviprs](https://github.com/libviprs/libviprs). Built from source here and published as GitHub Releases on this repo. No release has been cut yet, so see [Download](#download).
+Pre-compiled [zstd](https://github.com/facebook/zstd) libraries for [libviprs](https://github.com/libviprs/libviprs). Built from source here and published as GitHub Releases on this repo. `zstd-1.5.7` is published; `zstd-1.6.0` is not yet, so see [Download](#download).
 
 zstd is the compression codec behind libviprs' packfile support. Today `libviprs --features packfile` pulls in `zip` → `zstd` → `zstd-safe` → `zstd-sys`, and `zstd-sys`' build script compiles 216 vendored C files on every clean build. `zstd-sys` already knows how to link a prebuilt library instead (it has a `pkg-config` feature and honours `ZSTD_SYS_USE_PKG_CONFIG`), so publishing the library here removes that compile without forking anything.
 
@@ -14,11 +14,11 @@ We build it here rather than trusting a distro package to:
 
 `zstd/VERSION` is the single source of truth, and it currently says **1.6.0**.
 
-1.6.0 (upstream, 2026-11-23) is a security release: it fixes CVE-2026-124851 and a long list of memory-safety bugs. It is not what `libviprs` compiles today, because `zstd-sys v2.0.16+zstd.1.5.7` still vendors 1.5.7 (the suffix names the release it vendors), so swapping the vendored build for this one is no longer a link-time change and nothing else. The soname is still `libzstd.so.1`, but upstream removed the deprecated experimental `ZSTD_copyCCtx()` and `ZSTD_copyDCtx()`, tightened some error returns, and turned legacy format support off by default (we already built with it off). 1.5.7 stays pinned in `SOURCE_SHA256` so it can still be rebuilt. Add the new release tarball's sha256 to `SOURCE_SHA256` in `build_zstd.py` on every bump; the build refuses to download a version it has no pinned hash for.
+1.6.0 (upstream, 2026-11-23) is a security release: it fixes CVE-2026-124851 and a long list of memory-safety bugs. It is also what `libviprs` compiles today: a fresh resolve of the `zip 9.0.3` dependency chain (`zstd ^0.14`, `zstd-safe ^8`, `zstd-sys ^2.1`) gives `zstd-sys 2.2.0+zstd.1.6.0`, whose version suffix names the zstd release it vendors. The previous pin, 1.5.7, matched older `zstd-sys` releases, so this bump puts our archive back in step with the crate, and swapping the vendored build for this one is a link-time change and nothing else. The soname is still `libzstd.so.1`, and for context upstream removed the deprecated experimental `ZSTD_copyCCtx()` and `ZSTD_copyDCtx()`, tightened some error returns, and turned legacy format support off by default (we already built with it off). 1.5.7 stays pinned in `SOURCE_SHA256` so it can still be rebuilt. Bump this only alongside a `zstd-sys` bump, and add the new release tarball's sha256 to `SOURCE_SHA256` in `build_zstd.py` on every bump; the build refuses to download a version it has no pinned hash for.
 
 ## Download
 
-**No archives are published yet.** There is no `zstd-1.6.0` release on this repo, so there is no URL to hand you. Build them yourself with [Building from source](#building-from-source), or cut the release with [Publishing](#publishing). The rows for the six URLs and their sha256s follow once the draft release has been reviewed and published.
+**No archives are published yet for `zstd-1.6.0`.** There is no `zstd-1.6.0` release on this repo, so there is no URL to hand you for it. The previous version, `zstd-1.5.7`, is live with all six archives on its [release page](https://github.com/libviprs/libviprs-dep/releases/tag/zstd-1.5.7). For 1.6.0, build them yourself with [Building from source](#building-from-source), or cut the release with [Publishing](#publishing). The rows for the six URLs and their sha256s follow once that release is published and its archives are checked.
 
 The six archives the build produces, which is what a release carries:
 
@@ -157,7 +157,7 @@ The script understands both GNU and BSD `ar` layouts, because a macOS archive st
 Two ways to fire it:
 
 - Merge the bump into the `release` branch. That is the push that publishes pdfium too.
-- Run it by hand (`workflow_dispatch`), optionally overriding the version. The first publish of a version that is already committed changes no file, so there is nothing to push, which makes this the way to cut `zstd-1.6.0`.
+- Run it by hand (`workflow_dispatch`), optionally overriding the version. Use it for a version that is already committed and has no release yet. The release workflow publishes the release at once, with no review step in between.
 
 The local path still works and runs the same checks:
 

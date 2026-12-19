@@ -50,7 +50,7 @@ python3 zstd/build_zstd.py [VERSION]
 `VERSION` is a PDFium chromium branch number (e.g. `7725`). It is
 resolved to `origin/chromium/VERSION` at
 `https://pdfium.googlesource.com/pdfium/`. For `build_zstd.py` it is an
-upstream zstd release (e.g. `1.6.0`) and is optional — omitted, it comes
+upstream zstd release (e.g. `1.6.0`) and is optional; omitted, it comes
 from `zstd/VERSION`.
 
 ## DESCRIPTION
@@ -487,9 +487,9 @@ because a zstd flake should not colour a pdfium release run red.
   between the build and the upload. `--upload` is deliberately not
   passed to the driver in CI: it would publish before the verifier ran.
 
-No zstd release has been cut yet. Because the first publish of an
-already-committed version changes no file, dispatch the workflow by
-hand rather than pushing something to `release` to trigger it.
+`zstd-1.5.7` is published. Merging the 1.6.0 bump into `release` is a push, so
+it cuts `zstd-1.6.0`. `create-release` publishes the release at once,
+so it is public as soon as the push lands.
 
 ### Cutting an acadsharp release
 
