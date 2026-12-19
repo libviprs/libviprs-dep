@@ -136,3 +136,13 @@ class TestDocs:
         assert "not a draft (no `--draft`, so it is live at once)" in manual
         workflow = read(REPO_DIR, ".github", "workflows", "release-acadsharp.yml")
         assert "--draft" not in workflow
+
+    def test_every_example_version_in_the_manual_and_the_driver_is_buildable(self):
+        manual = read(REPO_DIR, "MANUAL.md")
+        driver = read(ACAD_DIR, "build_acadsharp.py")
+        examples = re.findall(r"(?:throwaway \(`|e\.g\. `)(\d+\.\d+\.\d+)-viprs\.\d+", manual)
+        examples += re.findall(r"e\.g\. (\d+\.\d+\.\d+)-viprs\.\d+", driver)
+        examples += re.findall(r"--version (\d+\.\d+\.\d+)-viprs\.\d+", driver)
+        assert examples
+        for upstream in examples:
+            assert upstream in ba.SOURCE_SHA256, f"{upstream} is shown as an example and is not pinned"
