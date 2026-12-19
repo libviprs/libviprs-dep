@@ -5,6 +5,7 @@ using ACadSharp.Blocks;
 using ACadSharp.Entities;
 using ACadSharp.Tables;
 using CSMath;
+using CSMath.Extensions;
 using Viprs.Abi;
 using Viprs.Wire;
 

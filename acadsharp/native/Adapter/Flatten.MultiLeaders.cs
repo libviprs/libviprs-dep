@@ -6,6 +6,7 @@ using ACadSharp.Entities;
 using ACadSharp.Objects;
 using ACadSharp.Tables;
 using CSMath;
+using CSMath.Extensions;
 using Viprs.Wire;
 
 // MULTILEADER (libviprs-dep#86): leader lines, a landing, content, and an
@@ -105,7 +106,10 @@ namespace Viprs.Cad
 					}
 
 					lines++;
-					breaks += line.StartEndPoints.Count;
+					foreach (MultiLeaderObjectContextData.BreakInfo info in line.BreakInfoEntries)
+					{
+						breaks += info.StartEndPoints.Count;
+					}
 					double size = line.ArrowheadSize > 0.0 ? line.ArrowheadSize : ctx.ArrowheadSize;
 					arrowhead = arrowhead || (drawLines && size > 0.0);
 				}

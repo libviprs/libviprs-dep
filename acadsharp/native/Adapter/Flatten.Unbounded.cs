@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using ACadSharp.Entities;
 using CSMath;
+using CSMath.Extensions;
 using Viprs.Wire;
 
 // RAY and XLINE, as record 15 (wire version 3).
