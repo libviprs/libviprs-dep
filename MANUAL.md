@@ -507,7 +507,7 @@ dependency's flake should not colour another's release run red.
   those three kinds dies in this one job rather than on five claimed
   runners.
 - `create-release` creates `acadsharp-<VERSION>`, not marked as a
-  pre-release, so `gh release view` without a tag still resolves it the
+  pre-release and not a draft (no `--draft`, so it is live at once), so `gh release view` without a tag still resolves it the
   way it does for pdfium and zstd. It carries
   a notes preamble generated from `acadsharp/VERSION`,
   `acadsharp/native/global.json`, `acadsharp/include/viprs_acadsharp.h`
@@ -550,6 +550,8 @@ dependency's flake should not colour another's release run red.
 
 `acadsharp-3.7.1-viprs.3` is cut, with all five archives on it,
 `acadsharp-latest` points at it, and `acadsharp/README.md` links them.
+`acadsharp-3.8.67-viprs.1` is committed and not cut, so the README table
+still describes `viprs.3` and says so.
 `viprs.2` was never cut, because wire version 3 landed first. The next
 revision gets dispatched by hand, for the same reason zstd's has to be:
 publishing an already-committed version changes no file, so there is
@@ -580,10 +582,10 @@ Three things go with cutting one, and the workflow does none of them.
   was on the page (#183).
 
 To try the whole thing without committing to a version, dispatch it with
-the `version` input set to a throwaway (`3.7.1-viprs.0`, say). It needs a
+the `version` input set to a throwaway (`3.8.67-viprs.0`, say). It needs a
 `SOURCE_SHA256` entry for its upstream half like any other version, and
-it publishes to `acadsharp-3.7.1-viprs.0`, which is then deleted with
-`gh release delete acadsharp-3.7.1-viprs.0 --cleanup-tag`.
+it publishes to `acadsharp-3.8.67-viprs.0`, which is then deleted with
+`gh release delete acadsharp-3.8.67-viprs.0 --cleanup-tag`.
 
 ## ARTIFACT LAYOUT
 
@@ -852,7 +854,7 @@ container image. There is no Windows cell and there will not be one.
 
 **`--version VERSION`**
 
-:   The artifact version to build, e.g. `3.7.1-viprs.2`. Defaults to the
+:   The artifact version to build, e.g. `3.8.67-viprs.2`. Defaults to the
     contents of `acadsharp/VERSION`, which is the usual case. The release
     workflow passes its `workflow_dispatch` override here, so the
     archives, the tag, the release notes and `artifact_version` in

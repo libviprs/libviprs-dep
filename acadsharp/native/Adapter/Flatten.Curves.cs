@@ -1,5 +1,6 @@
 using System;
 using CSMath;
+using CSMath.Extensions;
 
 // A planar curve carried through a transform that does not keep it round
 // (libviprs/acadsharp-rs-tests#64).

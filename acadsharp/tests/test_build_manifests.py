@@ -158,7 +158,8 @@ class TestTheArchiveSaysWhichShimIsInIt:
         info = ba.linkinfo_skeleton("mac", "arm64")
         assert info["shim_sha256"] == recorded
 
-    def test_a_version_pinned_to_another_shim_cannot_be_packaged(self):
+    def test_a_version_pinned_to_another_shim_cannot_be_packaged(self, monkeypatch):
+        monkeypatch.setitem(ba.SHIM_DIGESTS, "3.8.67-viprs.7", "0" * 64)
         # The row for a published version is frozen, so a tree that does not
         # match it is either an unbumped revision or an override naming
         # somebody else's build. Both publish one name meaning two libraries.
@@ -176,10 +177,10 @@ class TestTheArchiveSaysWhichShimIsInIt:
         # measurement in its own setup and then stayed green with the field
         # literally looked up by name.
         with pytest.raises(ValueError, match="pinned to shim"):
-            ba.make_linkinfo("linux", "amd64", version="3.7.1-viprs.1", **_shared_only())
+            ba.make_linkinfo("linux", "amd64", version="3.8.67-viprs.7", **_shared_only())
 
     def test_a_version_with_no_row_is_packaged_with_what_it_measured(self):
-        # The documented throwaway (`--version 3.7.1-viprs.0`, deleted with
+        # The documented throwaway (`--version 3.8.67-viprs.0`, deleted with
         # `--cleanup-tag`). A rehearsal that cannot run is not a rehearsal,
         # and its manifest still states the shim it really built.
         #
@@ -188,8 +189,8 @@ class TestTheArchiveSaysWhichShimIsInIt:
         # tell a dispatch override from a bump. The release preflight can, and
         # it refuses a version read from acadsharp/VERSION that has no row; the
         # case that asserts that lives in test_release_workflow.py.
-        assert "3.7.1-viprs.0" not in ba.SHIM_DIGESTS
-        info = ba.make_linkinfo("linux", "amd64", version="3.7.1-viprs.0", **_shared_only())
+        assert "3.8.67-viprs.0" not in ba.SHIM_DIGESTS
+        info = ba.make_linkinfo("linux", "amd64", version="3.8.67-viprs.0", **_shared_only())
         assert info["shim_sha256"] == ba.shim_digest()
 
     def test_moving_a_shim_source_moves_the_digest(self, tmp_path):
@@ -1330,27 +1331,27 @@ class TestTheVersionCanBeOverridden:
     dispatch published archives built from the committed VERSION under a
     different tag, with LINKINFO.json and the release page disagreeing
     and nothing anywhere noticing. G1.5's own acceptance needs it too: a
-    throwaway pre-release on 3.7.1-viprs.0 is not reachable otherwise
+    throwaway pre-release on 3.8.67-viprs.0 is not reachable otherwise
     without committing a bump and reverting it.
     """
 
     def test_the_parser_accepts_one(self):
         parser_help = ba.main.__doc__ or ""
         assert parser_help is not None  # main is documented by the module docstring
-        assert ba.main(["--version", "3.7.1-viprs.0", "--plan"]) == 0
+        assert ba.main(["--version", "3.8.67-viprs.0", "--plan"]) == 0
 
     def test_the_resolved_version_reaches_the_manifest(self):
-        info = ba.make_linkinfo("linux", "amd64", version="3.7.1-viprs.0", **_shared_only())
-        assert info["artifact_version"] == "3.7.1-viprs.0"
-        assert info["acadsharp_version"] == "3.7.1"
+        info = ba.make_linkinfo("linux", "amd64", version="3.8.67-viprs.0", **_shared_only())
+        assert info["artifact_version"] == "3.8.67-viprs.0"
+        assert info["acadsharp_version"] == "3.8.67"
 
     def test_it_reaches_the_release_tag_and_the_notes(self):
-        assert ba.release_tag("3.7.1-viprs.0") == "acadsharp-3.7.1-viprs.0"
-        assert "shim revision 0" in ba.release_notes("3.7.1-viprs.0")
+        assert ba.release_tag("3.8.67-viprs.0") == "acadsharp-3.8.67-viprs.0"
+        assert "shim revision 0" in ba.release_notes("3.8.67-viprs.0")
 
     def test_an_unparseable_override_is_refused(self):
         with pytest.raises(SystemExit):
-            ba.main(["--version", "3.7.1", "--plan"])
+            ba.main(["--version", "3.8.67", "--plan"])
 
     def test_an_unpinned_override_is_refused(self):
         with pytest.raises(SystemExit):

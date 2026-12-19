@@ -4,6 +4,7 @@ using System.Globalization;
 using ACadSharp.Entities;
 using ACadSharp.Objects;
 using CSMath;
+using CSMath.Extensions;
 using Viprs.Wire;
 
 // MLINE, which is a path plus a style and lowers to one record 4 per element

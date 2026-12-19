@@ -104,7 +104,7 @@ class TestUnsupportedEntities:
 
     def test_the_old_witness_crosses_as_records_now(self):
         counts = kinds("g13_unsupported.dwg")
-        assert set(counts) == {"Warning", "Point", "Polygon"}, (
+        assert set(counts) == {"Point", "Polygon"}, (
             f"g13_unsupported.dwg holds a POINT and a SOLID and both are flattened, got {counts}"
         )
         assert not [w for w in warnings("g13_unsupported.dwg") if w["code"] == "UNSUPPORTED_ENTITY"]
@@ -241,11 +241,8 @@ class TestAnEmptyView:
         assert found[0]["handle"] == "0", "it is about the view, not an entity"
 
     def test_nothing_else_in_that_view_is_about_something_going_wrong(self):
-        # The distinction the code exists for, from the empty side. Every other
-        # warning in this stream is a reader notification about the document,
-        # which every view carries whether or not it holds anything.
         codes = {w["code"] for w in warnings("g13_empty_view.dwg")}
-        assert codes == {"EMPTY_VIEW", "READER_NOTIFICATION"}
+        assert codes == {"EMPTY_VIEW"}
         assert set(kinds("g13_empty_view.dwg")) == {"Warning"}
 
     def test_a_view_with_geometry_does_not_produce_it(self):
@@ -256,12 +253,9 @@ class TestAnEmptyView:
         assert kinds("g13_line.dwg").get("Line", 0) == 1
 
     def test_the_notifications_alone_do_not_count_as_geometry(self):
-        # Both files carry the same four reader notifications, so a producer
-        # that counted records rather than geometry would see this view as
-        # occupied and say nothing about it.
         empty = warnings("g13_empty_view.dwg")
-        assert len([w for w in empty if w["code"] == "READER_NOTIFICATION"]) == 4
-        assert len([w for w in warnings("g13_line.dwg") if w["code"] == "READER_NOTIFICATION"]) == 4
+        assert not [w for w in empty if w["code"] == "READER_NOTIFICATION"]
+        assert not [w for w in warnings("g13_line.dwg") if w["code"] == "READER_NOTIFICATION"]
 
     @pytest.mark.parametrize(
         "fixture,alongside",

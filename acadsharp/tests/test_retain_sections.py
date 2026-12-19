@@ -308,7 +308,7 @@ class TestTheBuildActuallyRunsIt:
     def test_the_dockerfile_copies_it_and_installs_a_python_to_run_it(self, plat):
         import build_acadsharp as ba
 
-        dockerfile = ba.make_dockerfile("3.7.1-viprs.1", plat, "amd64")
+        dockerfile = ba.make_dockerfile("3.8.67-viprs.1", plat, "amd64")
 
         assert "retain_sections.py" in dockerfile
         assert "python3" in dockerfile
