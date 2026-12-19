@@ -20,9 +20,9 @@ against.
 
 ## Downloads
 
-`acadsharp-3.8.67-viprs.1` is not published yet: the tree you are reading is
-at that version, but nobody has cut the release, so the five archives below
-are that earlier build, [`acadsharp-3.7.1-viprs.3`](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.3),
+`acadsharp-3.8.67-viprs.1` is not cut yet: the tree you are reading is at
+that version, but nobody has cut the release, so the five archives below are
+that earlier build, [`acadsharp-3.7.1-viprs.3`](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.3),
 which is ACadSharp 3.7.1 and a build of an earlier tree. `acadsharp-latest`
 still points at it. Check the digest before you unpack one: `shasum -a 256 <file>`, or `sha256sum` on Linux.
 `tests/test_release_workflow.py` holds the two halves together, so a download

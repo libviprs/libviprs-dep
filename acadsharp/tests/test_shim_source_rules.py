@@ -341,7 +341,7 @@ FLATTENER = os.path.join(NATIVE, "Adapter", "Flattener.cs")
 # build_acadsharp.py pins. The table is a copy of part of upstream's entity
 # model, so a bump is a new model and has to come back through here. That is
 # the whole of what this check can do about a kind upstream has not added yet.
-MODEL_VERSION = "3.7.1"
+MODEL_VERSION = "3.8.67"
 
 # Every type an arm could name that matches more than itself, and what else it
 # matches, read off the pinned tarball's src/ACadSharp (the interfaces live at
@@ -390,7 +390,18 @@ ENTITY_SUBTYPES = {
     ),
     "Insert": ("TableEntity",),
     "MechanicalEntity": ("AcmBalloon", "AcmPartList", "AcmPartRef"),
-    "ModelerGeometry": ("CadBody", "Region", "Solid3D"),
+    "ModelerGeometry": (
+        "CadBody",
+        "ExtrudedSurface",
+        "LoftedSurface",
+        "NurbSurface",
+        "PlaneSurface",
+        "Region",
+        "RevolvedSurface",
+        "Solid3D",
+        "Surface",
+        "SweptSurface",
+    ),
     "TextEntity": ("AttributeBase", "AttributeDefinition", "AttributeEntity"),
     # UnderlayEntity was a row here and is gone. Upstream's type is
     # `UnderlayEntity<T>`, so `case UnderlayEntity x:` does not compile without

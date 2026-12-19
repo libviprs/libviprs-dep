@@ -116,8 +116,8 @@ class TestDocs:
         assert "3.7.1-viprs.3**" not in readme
 
     def test_readme_says_which_archives_exist(self):
-        readme = read(ACAD_DIR, "README.md")
-        assert "`acadsharp-3.8.67-viprs.1` is not published yet" in readme
+        readme = " ".join(read(ACAD_DIR, "README.md").split())
+        assert "`acadsharp-3.8.67-viprs.1` is not cut yet" in readme
         assert "`acadsharp-3.7.1-viprs.3`" in readme
         assert "the five archives below are that earlier build" in readme
 
