@@ -582,10 +582,10 @@ Three things go with cutting one, and the workflow does none of them.
   was on the page (#183).
 
 To try the whole thing without committing to a version, dispatch it with
-the `version` input set to a throwaway (`3.7.1-viprs.0`, say). It needs a
+the `version` input set to a throwaway (`3.8.67-viprs.0`, say). It needs a
 `SOURCE_SHA256` entry for its upstream half like any other version, and
-it publishes to `acadsharp-3.7.1-viprs.0`, which is then deleted with
-`gh release delete acadsharp-3.7.1-viprs.0 --cleanup-tag`.
+it publishes to `acadsharp-3.8.67-viprs.0`, which is then deleted with
+`gh release delete acadsharp-3.8.67-viprs.0 --cleanup-tag`.
 
 ## ARTIFACT LAYOUT
 
@@ -854,7 +854,7 @@ container image. There is no Windows cell and there will not be one.
 
 **`--version VERSION`**
 
-:   The artifact version to build, e.g. `3.7.1-viprs.2`. Defaults to the
+:   The artifact version to build, e.g. `3.8.67-viprs.2`. Defaults to the
     contents of `acadsharp/VERSION`, which is the usual case. The release
     workflow passes its `workflow_dispatch` override here, so the
     archives, the tag, the release notes and `artifact_version` in

@@ -85,32 +85,6 @@ SOURCE_COMMIT = {
     "3.8.67": "53abe12d6cea66b2eacab89eaf5da79cc68ef148",
 }
 
-# What shim each artifact version is. SOURCE_SHA256 above pins the upstream
-# half; this pins the other one, and until now nothing did.
-#
-# The value is the rollup `g13_support.shim_digest()` computes over the sources
-# the fixture generator compiles: one sha256 per file, over the sorted paths and
-# the bytes behind them. `tests/test_acadsharp_version.py` holds the tree
-# against the row for the version VERSION names right now, so a change under
-# `native/` with the number left still is a red test naming this table rather
-# than a second library published under a name that already means something.
-#
-# That is not hypothetical. `3.7.1-viprs.1` is published, and seven flattener
-# changes landed on top of it with the number unmoved. Nothing downstream would
-# have caught it either: `release-acadsharp.yml` uploads with `--clobber` and
-# says in its own words that a re-run is safe, and `acadsharp-rs`'s COMPAT.toml
-# globs `3.7.1-viprs.*`. `split_version` exists precisely so "the shim changed"
-# has a number of its own, and a number nothing checks does not move.
-#
-# The viprs.1 row is measured rather than typed: it is the `shim.sha256` block
-# in `acadsharp/tests/expectations/MANIFEST.json` at the `acadsharp-3.7.1-viprs.1`
-# tag, which the same function wrote. Put VERSION back to `3.7.1-viprs.1` today
-# and the test goes red with the two digests side by side, which is the whole
-# finding in one assertion.
-#
-# A row for a version whose tag exists is frozen. Editing one is a diff whose
-# only purpose is to let one published name mean two different libraries; bump
-# the shim revision instead, because that is what the revision is for.
 SHIM_DIGESTS = {
     "3.7.1-viprs.1": "4d00f97ca7d7e7fdeedece16e5875b30be4b30d0ae6ceaa9f5cf248245b4aa6c",
     "3.7.1-viprs.2": "2538ef7f9486f81e25985a9a090371fa178874137119b0a7379920068548ef25",
@@ -369,7 +343,7 @@ def read_version(path=VERSION_FILE):
 
 
 def split_version(version):
-    """Split ``3.7.1-viprs.1`` into the upstream version and the shim revision.
+    """Split ``3.8.67-viprs.1`` into the upstream version and the shim revision.
 
     One file to bump, two numbers in it: upstream decides what source is
     fetched, the shim revision decides what an artifact is called when the
@@ -520,7 +494,7 @@ def shim_digest(sources=None):
     Measured, never looked up by name. `SHIM_DIGESTS` says what the shim
     was when a version was cut; this says what the shim being packaged is,
     and `linkinfo_skeleton` needs the second one. A dispatch override
-    naming a published version -- `--version 3.7.1-viprs.1` on today's
+    naming a published version -- `--version 3.8.67-viprs.1` on today's
     tree -- would otherwise put viprs.1's digest into an archive built
     from viprs.2's sources, which is the exact confusion the field exists
     to end.
@@ -545,7 +519,7 @@ def packaged_shim_digest(version):
     suite the publishing workflow never invokes.
 
     A version with no row is not refused. That is the documented
-    throwaway (`--version 3.7.1-viprs.0`, deleted with `--cleanup-tag`
+    throwaway (`--version 3.8.67-viprs.0`, deleted with `--cleanup-tag`
     afterwards), and a rehearsal whose manifest states the shim it really
     built is more use than a rehearsal that cannot run.
     """
@@ -717,12 +691,12 @@ def staging_dir_name(plat, arch):
 
 
 def release_tag(version):
-    """Release tag derived from the version: acadsharp-3.7.1-viprs.1"""
+    """Release tag derived from the version: acadsharp-3.8.67-viprs.1"""
     return f"acadsharp-{version}"
 
 
 def builder_image_tag(version, plat, arch):
-    """The image one cell builds in: acadsharp-builder-3.7.1-viprs.1-linux-arm64
+    """The image one cell builds in: acadsharp-builder-3.8.67-viprs.1-linux-arm64
 
     A function rather than an expression inside the build, because the image
     outlives the build that made it and something else wants it by name.
@@ -2469,7 +2443,7 @@ def main(argv=None):
         default=None,
         metavar="VERSION",
         help=(
-            "artifact version to build, e.g. 3.7.1-viprs.1. Defaults to the contents "
+            "artifact version to build, e.g. 3.8.67-viprs.1. Defaults to the contents "
             "of acadsharp/VERSION. The release workflow passes its dispatch override "
             "here, so the archives, the tag and LINKINFO.json agree on one number."
         ),

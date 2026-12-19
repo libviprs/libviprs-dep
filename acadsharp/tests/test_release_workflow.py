@@ -540,8 +540,6 @@ class TestVersionPreflight:
         assert accepted.returncode == 0, accepted.stdout + accepted.stderr
         assert ba.shim_digest() in accepted.stdout
 
-        # A published version this tree is not. `3.7.1-viprs.1` is the one
-        # in the tree's own SHIM_DIGESTS, and #110 moved the shim past it.
         stale = "3.8.67-viprs.7"
         assert stale not in ba.SHIM_DIGESTS
         refused = preflight(stale)
