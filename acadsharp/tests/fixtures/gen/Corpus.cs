@@ -1277,7 +1277,7 @@ public static class Corpus
 			Justification = justification,
 			ScaleFactor = scale,
 			StartPoint = start,
-			Flags = closed ? MLineFlags.Has | MLineFlags.Closed : MLineFlags.Has
+			Flags = closed ? MLineFlags.HasVertices | MLineFlags.Closed : MLineFlags.HasVertices
 		};
 	}
 
@@ -1570,7 +1570,6 @@ public static class Corpus
 			VVector = new XYZ(-0.4, 0.3, 0),
 			Size = new XY(80, 40),
 			ClippingState = true,
-			ClipType = ClipType.Polygonal,
 		};
 		polygon.ClipBoundaryVertices.Add(new XY(-0.5, -0.5));
 		polygon.ClipBoundaryVertices.Add(new XY(60.5, 10.25));
@@ -1582,7 +1581,6 @@ public static class Corpus
 			VVector = new XYZ(0, 0.75, 0),
 			Size = new XY(80, 40),
 			ClippingState = true,
-			ClipType = ClipType.Rectangular,
 		};
 		rectangle.ClipBoundaryVertices.Add(new XY(-0.5, -0.5));
 		rectangle.ClipBoundaryVertices.Add(new XY(40.5, 19.5));
@@ -1911,7 +1909,7 @@ public static class Corpus
 		if (kind == MultiLeaderKind.Framed)
 		{
 			// A break in the first line: the gap between two points on it.
-			one.BreakInfoCount = 1;
+			one.BreakInfoEntries.Add(new MultiLeaderObjectContextData.BreakInfo());
 			root.BreakStartEndPointsPairs.Add(new MultiLeaderObjectContextData.StartEndPointPair(
 				new XYZ(x0 + 1, 1, 0), new XYZ(x0 + 2, 2, 0)));
 		}
@@ -2178,7 +2176,6 @@ public static class Corpus
 			new XYZ(0, 0, 0),
 			new XYZ(10, 0, 0),
 			new XYZ(0, 4, 0),
-			ClipType.Rectangular,
 			new XY(-0.5, -0.5),
 			new XY(0.5, 0.5)));
 		doc.Entities.Add(NewWipeout(
@@ -2186,7 +2183,6 @@ public static class Corpus
 			new XYZ(20, 0, 0),
 			new XYZ(10, 0, 0),
 			new XYZ(0, 6, 0),
-			ClipType.Polygonal,
 			new XY(-0.5, -0.5),
 			new XY(0.5, -0.5),
 			new XY(0.1, 0.5)));
@@ -2195,7 +2191,6 @@ public static class Corpus
 			new XYZ(40, 0, 0),
 			new XYZ(6, 8, 0),
 			new XYZ(-4, 3, 0),
-			ClipType.Rectangular,
 			new XY(-0.5, -0.5),
 			new XY(0.5, 0.5)));
 		AddBlockInstances(doc, "VIPRS_G13_WIPEOUT_BLK",
@@ -2204,7 +2199,6 @@ public static class Corpus
 				new XYZ(0, 0, 0),
 				new XYZ(10, 0, 0),
 				new XYZ(0, 5, 0),
-				ClipType.Polygonal,
 				new XY(0.2, 0.5),
 				new XY(0.5, -0.3),
 				new XY(-0.5, -0.5)));
@@ -2267,7 +2261,6 @@ public static class Corpus
 		XYZ insert,
 		XYZ u,
 		XYZ v,
-		ClipType clip,
 		params XY[] vertices)
 	{
 		Wipeout wipeout = new RasterlessWipeout
@@ -2276,7 +2269,6 @@ public static class Corpus
 			UVector = u,
 			VVector = v,
 			Size = new XY(1, 1),
-			ClipType = clip,
 			ClippingState = true,
 		};
 		foreach (XY vertex in vertices)
