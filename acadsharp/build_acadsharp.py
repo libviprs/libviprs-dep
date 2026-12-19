@@ -76,6 +76,7 @@ SOURCE_URL = "https://github.com/DomCR/ACadSharp/archive/refs/tags/v{version}.ta
 # not promise those are reproducible byte for byte forever.
 SOURCE_SHA256 = {
     "3.7.1": "0c6b9de91b4f41f355b8caa665bb9904be627a9288fefc6716de8a204a7847a7",
+    "3.8.67": "66bae81c105a0df20687b8e98bc5854e5a182004626c7bd13a0b279deb1c54cb",
 }
 
 # The upstream commit each tag points at. `acadsharp_commit` is a frozen
@@ -83,6 +84,7 @@ SOURCE_SHA256 = {
 # here cannot produce a complete manifest.
 SOURCE_COMMIT = {
     "3.7.1": "d7dc111023477d8a9fffc2153139459c95b4f345",
+    "3.8.67": "53abe12d6cea66b2eacab89eaf5da79cc68ef148",
 }
 
 # What shim each artifact version is. SOURCE_SHA256 above pins the upstream
@@ -134,7 +136,7 @@ SHIM_DIGESTS = {
 
 # The submodule the tarball leaves empty.
 CSUTILITIES_URL = "https://github.com/DomCR/CSUtilities.git"
-CSUTILITIES_COMMIT = "fdf1403ede6e3376a0baa1deac166cbe4d21262e"
+CSUTILITIES_COMMIT = "19ed548e34623a07cc440bb1dae080cd94e6b076"
 
 # Must match native/global.json. The library is built on a base Microsoft
 # does not test the SDK against, so the SDK that was proven there is part
