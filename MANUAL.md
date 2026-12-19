@@ -550,6 +550,8 @@ dependency's flake should not colour another's release run red.
 
 `acadsharp-3.7.1-viprs.3` is cut, with all five archives on it,
 `acadsharp-latest` points at it, and `acadsharp/README.md` links them.
+`acadsharp-3.8.67-viprs.1` is committed and not cut, so the README table
+still describes `viprs.3` and says so.
 `viprs.2` was never cut, because wire version 3 landed first. The next
 revision gets dispatched by hand, for the same reason zstd's has to be:
 publishing an already-committed version changes no file, so there is

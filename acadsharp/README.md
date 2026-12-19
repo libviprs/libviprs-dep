@@ -20,9 +20,11 @@ against.
 
 ## Downloads
 
-Five archives, published as [`acadsharp-3.7.1-viprs.3`](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.3),
-which is a build of the tree you are reading. Check the digest before you
-unpack one: `shasum -a 256 <file>`, or `sha256sum` on Linux.
+`acadsharp-3.8.67-viprs.1` is not published yet: the tree you are reading is
+at that version, but nobody has cut the release, so the five archives below
+are that earlier build, [`acadsharp-3.7.1-viprs.3`](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.3),
+which is ACadSharp 3.7.1 and a build of an earlier tree. `acadsharp-latest`
+still points at it. Check the digest before you unpack one: `shasum -a 256 <file>`, or `sha256sum` on Linux.
 `tests/test_release_workflow.py` holds the two halves together, so a download
 link with no digest beside it fails, and so does a digest with nothing saying
 what it hashed. `viprs.2` was a revision of this tree that was never tagged:
@@ -60,12 +62,12 @@ a library and never learns that the code started life as C#.
 
 ## Version
 
-`acadsharp/VERSION` is the single source of truth, and it says **3.7.1-viprs.3**.
+`acadsharp/VERSION` is the single source of truth, and it says **3.8.67-viprs.1**.
 
-Two numbers, one file. `3.7.1` is the upstream ACadSharp release, and decides
+Two numbers, one file. `3.8.67` is the upstream ACadSharp release, and decides
 what source the driver fetches and which pinned sha256 it checks against.
-`viprs.3` is the shim revision, and moves when this directory changes without
-upstream moving, so two different shims over one ACadSharp release never
+`viprs.1` is the shim revision, which goes back to 1 when upstream moves and
+then moves when this directory changes without upstream moving, so two different shims over one ACadSharp release never
 produce the same artifact name. That only holds if somebody moves it, and for
 one campaign nobody did: seven flattener changes landed on a published
 `viprs.1`. `SHIM_DIGESTS` in `build_acadsharp.py` now records which shim each
@@ -214,7 +216,7 @@ coverage section says why.
 ```
 acadsharp/
   build_acadsharp.py        # pins, target list, and the publish commands
-  VERSION                   # 3.7.1-viprs.3
+  VERSION                   # 3.8.67-viprs.1
   include/                  # viprs_acadsharp.h, the frozen C ABI
   docs/                     # ABI.md, WIRE.md and LINKINFO.md, the three frozen
                             # contracts; every one ships inside the archive
