@@ -145,4 +145,6 @@ class TestDocs:
         examples += re.findall(r"--version (\d+\.\d+\.\d+)-viprs\.\d+", driver)
         assert examples
         for upstream in examples:
-            assert upstream in ba.SOURCE_SHA256, f"{upstream} is shown as an example and is not pinned"
+            assert (
+                upstream in ba.SOURCE_SHA256
+            ), f"{upstream} is shown as an example and is not pinned"

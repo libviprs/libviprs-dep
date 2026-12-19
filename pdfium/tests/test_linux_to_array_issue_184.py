@@ -55,7 +55,11 @@ constexpr auto kFXTextLayoutBidiMirror = std::to_array<uint16_t>({
   return kFXTextLayoutBidiMirror[idx];
 """
 
-NAMES = ("kTextLayoutCodeProperties", "kExtendedTextLayoutCodeProperties", "kFXTextLayoutBidiMirror")
+NAMES = (
+    "kTextLayoutCodeProperties",
+    "kExtendedTextLayoutCodeProperties",
+    "kFXTextLayoutBidiMirror",
+)
 
 
 def make_tree(tmp_path, fx_unicode=FX_UNICODE_8212):
@@ -118,7 +122,10 @@ def test_issue_184_the_size_checks_still_name_65536(tmp_path):
     cpp = make_tree(tmp_path)
     run_patch(tmp_path)
     text = cpp.read_text()
-    assert 'static_assert(std::size(kTextLayoutCodeProperties) == 65536, "missing characters");' in text
+    assert (
+        'static_assert(std::size(kTextLayoutCodeProperties) == 65536, "missing characters");'
+        in text
+    )
     assert "static_assert(std::size(kExtendedTextLayoutCodeProperties) == 65536," in text
 
 
