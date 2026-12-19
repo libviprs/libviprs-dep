@@ -59,3 +59,11 @@ def test_readme_no_longer_says_the_release_is_a_draft():
 def test_twelve_four_two_rows_are_kept():
     text = read("qpdf", "README.md")
     assert "d1ace474127b6f009d18a34ee48d688b64bb2b439d2ad2478a29016d5137aaf2" in text
+
+
+def test_latest_alias_examples_name_the_newest_tag():
+    text = read("qpdf", "README.md")
+    section = text[text.index("## The qpdf-latest alias") :]
+    section = section[: section.index("\n## ", 1)] if "\n## " in section[1:] else section
+    assert current_tag() in section
+    assert "qpdf-12.4.2-viprs.1" not in section
