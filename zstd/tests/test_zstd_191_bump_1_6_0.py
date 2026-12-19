@@ -47,3 +47,26 @@ class TestBumpTo160:
         assert not re.search(r"currently says \*\*1\.5\.7\*\*", readme)
         assert "libzstd.so.1.6.0" in readme
         assert "zstd-1.6.0" in readme
+
+
+class TestPublishedStateClaims:
+    def test_readme_does_not_claim_nothing_was_ever_released(self):
+        assert "No release has been cut yet" not in read("README.md")
+
+    def test_readme_points_at_the_published_1_5_7_release(self):
+        assert "/releases/tag/zstd-1.5.7" in read("README.md")
+
+    def test_readmes_do_not_call_the_zstd_release_a_draft(self):
+        assert "draft" not in read("README.md").lower()
+        root = open(os.path.join(ZSTD_DIR, "..", "README.md")).read()
+        zstd_section = root.split("zstd cuts its releases", 1)[1].split("acadsharp", 1)[0]
+        assert "draft" not in zstd_section.lower()
+
+    def test_1_6_0_is_cut_by_the_push_to_release(self):
+        readme = read("README.md")
+        assert "the way to cut `zstd-1.6.0`" not in readme
+        assert "Merge the bump into the `release` branch" in readme
+
+    def test_readme_names_the_zstd_sys_that_vendors_1_6_0(self):
+        assert "zstd-sys 2.2.0+zstd.1.6.0" in read("README.md")
+        assert "2.0.16" not in read("README.md")
