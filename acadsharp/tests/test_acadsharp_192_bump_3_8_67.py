@@ -10,8 +10,6 @@ REPO_DIR = os.path.join(ACAD_DIR, "..")
 UPSTREAM_3_8_67_SHA256 = "66bae81c105a0df20687b8e98bc5854e5a182004626c7bd13a0b279deb1c54cb"
 UPSTREAM_3_8_67_COMMIT = "53abe12d6cea66b2eacab89eaf5da79cc68ef148"
 CSUTILITIES_3_8_67_COMMIT = "19ed548e34623a07cc440bb1dae080cd94e6b076"
-UPSTREAM_3_7_1_SHA256 = "0c6b9de91b4f41f355b8caa665bb9904be627a9288fefc6716de8a204a7847a7"
-UPSTREAM_3_7_1_COMMIT = "d7dc111023477d8a9fffc2153139459c95b4f345"
 NEW_VERSION = "3.8.67-viprs.1"
 PUBLISHED_VERSION = "3.7.1-viprs.3"
 
@@ -50,9 +48,9 @@ class TestUpstreamPin:
     def test_csutilities_submodule_commit_follows_the_tag(self):
         assert ba.CSUTILITIES_COMMIT == CSUTILITIES_3_8_67_COMMIT
 
-    def test_previous_upstream_pins_are_kept(self):
-        assert ba.SOURCE_SHA256["3.7.1"] == UPSTREAM_3_7_1_SHA256
-        assert ba.SOURCE_COMMIT["3.7.1"] == UPSTREAM_3_7_1_COMMIT
+    def test_the_3_7_1_pins_are_dropped(self):
+        assert set(ba.SOURCE_SHA256) == {"3.8.67"}
+        assert set(ba.SOURCE_COMMIT) == {"3.8.67"}
 
 
 class TestShimPin:

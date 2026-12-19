@@ -523,8 +523,13 @@ class TestVersionPreflight:
         assert script, "no step in resolve-version runs the shim refusal"
 
         def preflight(version):
+            injected = script.replace(
+                "spec.loader.exec_module(driver)",
+                "spec.loader.exec_module(driver)\n"
+                "driver.SHIM_DIGESTS.setdefault('3.8.67-viprs.7', '0' * 64)",
+            )
             return subprocess.run(
-                [sys.executable, "-c", script, version],
+                [sys.executable, "-c", injected, version],
                 capture_output=True,
                 text=True,
                 cwd=REPO_ROOT,
@@ -537,12 +542,9 @@ class TestVersionPreflight:
 
         # A published version this tree is not. `3.7.1-viprs.1` is the one
         # in the tree's own SHIM_DIGESTS, and #110 moved the shim past it.
-        stale = [v for v in ba.SHIM_DIGESTS if ba.SHIM_DIGESTS[v] != ba.shim_digest()]
-        assert stale, (
-            "every row in SHIM_DIGESTS matches the tree, so there is no published "
-            "version for this to be refused against and the control is hollow"
-        )
-        refused = preflight(stale[0])
+        stale = "3.8.67-viprs.7"
+        assert stale not in ba.SHIM_DIGESTS
+        refused = preflight(stale)
         assert refused.returncode != 0, refused.stdout + refused.stderr
         assert "pinned to shim" in refused.stdout + refused.stderr
 
@@ -631,7 +633,7 @@ class TestThePreflightHoldsTheRowAsWellAsTheTree:
     release job runs no pytest, so until the preflight asked both, a VERSION
     bump whose row was forgotten published an archive whose `shim_sha256` was
     measured and pinned by nothing. The documented throwaway
-    (`--version 3.7.1-viprs.0`) is an override, not a bump, and stays allowed.
+    (`--version 3.8.67-viprs.0`) is an override, not a bump, and stays allowed.
     """
 
     def _script(self):
@@ -654,19 +656,19 @@ class TestThePreflightHoldsTheRowAsWellAsTheTree:
         )
 
     def test_a_version_from_the_file_with_no_row_is_refused(self):
-        version = "3.7.1-viprs.9"
+        version = "3.8.67-viprs.9"
         assert version not in ba.SHIM_DIGESTS
         result = self._preflight(version, requested="")
         assert result.returncode != 0, result.stdout + result.stderr
         assert "SHIM_DIGESTS" in result.stdout + result.stderr
 
     def test_the_same_version_named_by_a_dispatch_is_an_override_and_passes(self):
-        version = "3.7.1-viprs.9"
+        version = "3.8.67-viprs.9"
         result = self._preflight(version, requested=version)
         assert result.returncode == 0, result.stdout + result.stderr
 
     def test_the_documented_throwaway_still_runs(self):
-        result = self._preflight("3.7.1-viprs.0", requested="3.7.1-viprs.0")
+        result = self._preflight("3.8.67-viprs.0", requested="3.8.67-viprs.0")
         assert result.returncode == 0, result.stdout + result.stderr
 
     def test_the_version_in_the_tree_still_passes(self):
@@ -1604,7 +1606,7 @@ class TestTheInlineGeneratorsRun:
             tmp_path,
             platform,
             cpu,
-            artifact_version="3.7.1-viprs.0",
+            artifact_version="3.8.67-viprs.0",
             target="x86_64-unknown-linux-gnu",
             static_certified=True,
         )
@@ -1619,7 +1621,7 @@ class TestTheInlineGeneratorsRun:
         assert done.returncode == 0, f"the notes generator failed:\n{done.stderr}"
         notes = done.stdout
 
-        assert "3.7.1-viprs.0" in notes and version in notes, (
+        assert "3.8.67-viprs.0" in notes and version in notes, (
             f"the notes must name both the version built and the version this release is:\n{notes}"
         )
         assert f"`{stem}.tgz`" in notes
@@ -2071,7 +2073,7 @@ class TestTheDriverSpeaksTheSameContract:
         # Neither run may fail with argparse's "unrecognized arguments",
         # which names the value it rejected and so would otherwise look
         # exactly like the flag being honoured.
-        pinned = "3.7.1-viprs.0"
+        pinned = "3.8.67-viprs.0"
         unpinned = "9.9.9-viprs.7"
         assert pinned != ba.read_version() and unpinned != ba.read_version()
 

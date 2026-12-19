@@ -49,7 +49,7 @@ def _marker(name):
 
 @pytest.fixture(scope="module")
 def dockerfile():
-    return ba.make_dockerfile("3.7.1-viprs.1", "linux", "arm64")
+    return ba.make_dockerfile("3.8.67-viprs.1", "linux", "arm64")
 
 
 class TestThereIsAPatchToApply:
@@ -77,7 +77,7 @@ class TestTheDockerfileAppliesThem:
 
     def test_the_patch_runs_against_the_unpacked_source(self, dockerfile):
         for name in ba.patch_scripts():
-            assert f"RUN python3 /tmp/patches/{name} /build/ACadSharp-3.7.1" in dockerfile
+            assert f"RUN python3 /tmp/patches/{name} /build/ACadSharp-3.8.67" in dockerfile
 
     def test_the_patch_runs_after_the_submodule_clone(self, dockerfile):
         # Before it, the tree the patch edits is a tarball with an empty
