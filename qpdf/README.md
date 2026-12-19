@@ -16,7 +16,13 @@ Archives are published to a GitHub Release named after the version: `qpdf-<versi
 | `qpdf-linux-arm64.tgz` | Linux, glibc 2.36 or newer, aarch64 |
 | `qpdf-mac-arm64.tgz` | macOS 11 or newer, Apple Silicon (every Mach-O in it, the static libraries included, has a deployment target of 11.0) |
 
-The `qpdf-12.4.3` archives (qpdf 12.4.3 was released upstream on 2026-12-05, source sha256 `c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563`, packaging revision 0) are listed here, with their sizes and digests, once the draft release has been reviewed and published. The 12.4.2 archives stay up unchanged, and the sections below are the 12.4.2 history.
+The `qpdf-12.4.3` archives (qpdf 12.4.3 was released upstream on 2026-12-05, source sha256 `c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563`, packaging revision 0) are published, and these are their sizes and digests, read off the release assets and checked against the downloaded files and their `.sha256` sidecars. The 12.4.2 archives stay up unchanged, and the sections below are the 12.4.2 history.
+
+| Archive | Size (bytes) | sha256 |
+| --- | --- | --- |
+| [`qpdf-linux-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/qpdf-12.4.3/qpdf-linux-x64.tgz) | 4449667 | `0bae279c150324fb0f7f67330573afb0df73924413c581e41d9f88fefb73a0fa` |
+| [`qpdf-linux-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/qpdf-12.4.3/qpdf-linux-arm64.tgz) | 4395387 | `da148e50432855882f721f2d10ee122a023808fa233290ef227c2c9c055ea231` |
+| [`qpdf-mac-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/qpdf-12.4.3/qpdf-mac-arm64.tgz) | 3610152 | `0517736880d486e019de2f290aa3eeaa9be62662c7186680322a2779caa80e76` |
 
 The `qpdf-12.4.2` archives (published 2026-11-25 and left up unchanged). Their mac archive links a libjpeg built for a newer macOS than the README promises (#171), so use the `qpdf-12.4.2-viprs.1` archives below instead:
 
@@ -95,14 +101,14 @@ Every linux cell builds in a container of its own architecture (arm64 under QEMU
 
 ## The qpdf-latest alias
 
-`qpdf-latest` is a floating release that holds copies of the `.tgz` archives and their `.sha256` sidecars of the newest qpdf release that published every linux cell. It exists so a consumer tracking the edge has one URL. Pin a build to the versioned tag (`qpdf-12.4.2-viprs.1`), never to `qpdf-latest`, which moves.
+`qpdf-latest` is a floating release that holds copies of the `.tgz` archives and their `.sha256` sidecars of the newest qpdf release that published every linux cell. It exists so a consumer tracking the edge has one URL. Pin a build to the versioned tag (`qpdf-12.4.3`), never to `qpdf-latest`, which moves.
 
 It does not exist until the first revision is published, and it is moved last, after the versioned release is public and its digests are read back. `.github/workflows/release-qpdf.yml` does that through `tools/publish_latest_tag.sh qpdf <tag> 'qpdf-*.tgz*'` (the trailing star is what carries the sidecars along). Done by hand it is the same steps, with `--latest=false` on the create so the repository's "Latest" badge stays on `pdfium-latest`:
 
 ```bash
-gh release download qpdf-12.4.2-viprs.1 -R libviprs/libviprs-dep --dir latest --pattern 'qpdf-*.tgz*'
+gh release download qpdf-12.4.3 -R libviprs/libviprs-dep --dir latest --pattern 'qpdf-*.tgz*'
 gh release create qpdf-latest -R libviprs/libviprs-dep --target <commit> --latest=false \
-  --title 'qpdf (edge, moves)' --notes 'Floating pointer to qpdf-12.4.2-viprs.1. Do not pin to this tag.' latest/*
+  --title 'qpdf (edge, moves)' --notes 'Floating pointer to qpdf-12.4.3. Do not pin to this tag.' latest/*
 ```
 
 Moving it later means deleting the old `qpdf-latest` release and creating it again, which is what the script does.

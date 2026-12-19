@@ -487,9 +487,9 @@ because a zstd flake should not colour a pdfium release run red.
   between the build and the upload. `--upload` is deliberately not
   passed to the driver in CI: it would publish before the verifier ran.
 
-`zstd-1.5.7` is published. Merging the 1.6.0 bump into `release` is a push, so
-it cuts `zstd-1.6.0`. `create-release` publishes the release at once,
-so it is public as soon as the push lands.
+`zstd-1.5.7` and `zstd-1.6.0` are published. Merging a bump into `release` is a
+push, so it cuts the matching `zstd-<VERSION>` release. `create-release`
+publishes the release at once, so it is public as soon as the push lands.
 
 ### Cutting an acadsharp release
 
@@ -548,10 +548,9 @@ dependency's flake should not colour another's release run red.
   run fails. An archive that disagrees with its own tag is worse than a
   missing one because it looks right.
 
-`acadsharp-3.7.1-viprs.3` is cut, with all five archives on it,
+`acadsharp-3.8.67-viprs.1` is cut, with all five archives on it,
 `acadsharp-latest` points at it, and `acadsharp/README.md` links them.
-`acadsharp-3.8.67-viprs.1` is committed and not cut, so the README table
-still describes `viprs.3` and says so.
+`acadsharp-3.7.1-viprs.3` stays up unchanged.
 `viprs.2` was never cut, because wire version 3 landed first. The next
 revision gets dispatched by hand, for the same reason zstd's has to be:
 publishing an already-committed version changes no file, so there is
