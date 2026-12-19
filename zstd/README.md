@@ -12,13 +12,13 @@ We build it here rather than trusting a distro package to:
 
 ## Version
 
-`zstd/VERSION` is the single source of truth, and it currently says **1.5.7**.
+`zstd/VERSION` is the single source of truth, and it currently says **1.6.0**.
 
-That number is not a guess at "latest". `libviprs` gets zstd through `zstd-sys v2.0.16+zstd.1.5.7`, whose version suffix names the zstd release it vendors, so 1.5.7 is exactly what the crate compiles today. Publishing the same version means swapping the vendored build for this one is a link-time change and nothing else — no format, API or ABI difference to reason about. Bump this only alongside a `zstd-sys` bump, and add the new release tarball's sha256 to `SOURCE_SHA256` in `build_zstd.py` when you do; the build refuses to download a version it has no pinned hash for.
+1.6.0 (upstream, 2026-11-23) is a security release: it fixes CVE-2026-124851 and a long list of memory-safety bugs. It is not what `libviprs` compiles today, because `zstd-sys v2.0.16+zstd.1.5.7` still vendors 1.5.7 (the suffix names the release it vendors), so swapping the vendored build for this one is no longer a link-time change and nothing else. The soname is still `libzstd.so.1`, but upstream removed the deprecated experimental `ZSTD_copyCCtx()` and `ZSTD_copyDCtx()`, tightened some error returns, and turned legacy format support off by default (we already built with it off). 1.5.7 stays pinned in `SOURCE_SHA256` so it can still be rebuilt. Add the new release tarball's sha256 to `SOURCE_SHA256` in `build_zstd.py` on every bump; the build refuses to download a version it has no pinned hash for.
 
 ## Download
 
-**No archives are published yet.** There is no `zstd-1.5.7` release on this repo, so there is no URL to hand you. Build them yourself with [Building from source](#building-from-source), or cut the release with [Publishing](#publishing). This section gets the six URLs and their sha256s the day that runs.
+**No archives are published yet.** There is no `zstd-1.6.0` release on this repo, so there is no URL to hand you. Build them yourself with [Building from source](#building-from-source), or cut the release with [Publishing](#publishing). The rows for the six URLs and their sha256s follow once the draft release has been reviewed and published.
 
 The six archives the build produces, which is what a release carries:
 
@@ -49,9 +49,9 @@ tar xzf zstd-linux-x64.tgz
 zstd-linux-x64/
   lib/
     libzstd.a                 # static archive, PIC, for rustc/`-l static=zstd`
-    libzstd.so -> libzstd.so.1.5.7
-    libzstd.so.1 -> libzstd.so.1.5.7
-    libzstd.so.1.5.7          # shared library, for dlopen / dynamic linking
+    libzstd.so -> libzstd.so.1.6.0
+    libzstd.so.1 -> libzstd.so.1.6.0
+    libzstd.so.1.6.0          # shared library, for dlopen / dynamic linking
     pkgconfig/libzstd.pc      # prefix is relative to the file's own directory
     cmake/zstd/*.cmake        # CMake package config, for find_package(zstd)
   include/
@@ -62,7 +62,7 @@ zstd-linux-x64/
   LICENSE                     # zstd's own BSD-3-Clause licence
 ```
 
-On mac the shared library is `libzstd.dylib` → `libzstd.1.dylib` → `libzstd.1.5.7.dylib`, built with `install_name` `@rpath/libzstd.1.dylib` so it loads from wherever the consumer puts it.
+On mac the shared library is `libzstd.dylib` → `libzstd.1.dylib` → `libzstd.1.6.0.dylib`, built with `install_name` `@rpath/libzstd.1.dylib` so it loads from wherever the consumer puts it.
 
 ### Using it with pkg-config
 
@@ -71,7 +71,7 @@ On mac the shared library is `libzstd.dylib` → `libzstd.1.dylib` → `libzstd.
 ```bash
 tar xzf zstd-linux-x64.tgz
 export PKG_CONFIG_PATH="$PWD/zstd-linux-x64/lib/pkgconfig"
-pkg-config --modversion libzstd     # 1.5.7
+pkg-config --modversion libzstd     # 1.6.0
 pkg-config --libs libzstd           # -L/…/zstd-linux-x64/lib -lzstd
 ```
 
@@ -157,7 +157,7 @@ The script understands both GNU and BSD `ar` layouts, because a macOS archive st
 Two ways to fire it:
 
 - Merge the bump into the `release` branch. That is the push that publishes pdfium too.
-- Run it by hand (`workflow_dispatch`), optionally overriding the version. The first publish of a version that is already committed changes no file, so there is nothing to push, which makes this the way to cut `zstd-1.5.7`.
+- Run it by hand (`workflow_dispatch`), optionally overriding the version. The first publish of a version that is already committed changes no file, so there is nothing to push, which makes this the way to cut `zstd-1.6.0`.
 
 The local path still works and runs the same checks:
 
@@ -170,7 +170,7 @@ It needs Docker for the four Linux cells and a macOS host for the two mac ones, 
 Once a release is up, put the six URLs and their digests into [Download](#download) and drop the note saying there are none:
 
 ```bash
-gh release download zstd-1.5.7 -R libviprs/libviprs-dep
+gh release download zstd-1.6.0 -R libviprs/libviprs-dep
 shasum -a 256 zstd-linux-x64.tgz zstd-linux-arm64.tgz zstd-musl-x64.tgz zstd-musl-arm64.tgz zstd-mac-arm64.tgz zstd-mac-x64.tgz
 ```
 
