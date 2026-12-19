@@ -20,11 +20,7 @@ against.
 
 ## Downloads
 
-`acadsharp-3.8.67-viprs.1` is not cut yet: the tree you are reading is at
-that version, but nobody has cut the release, so the five archives below are
-that earlier build, [`acadsharp-3.7.1-viprs.3`](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.3),
-which is ACadSharp 3.7.1 and a build of an earlier tree. `acadsharp-latest`
-still points at it. Check the digest before you unpack one: `shasum -a 256 <file>`, or `sha256sum` on Linux.
+`acadsharp-3.8.67-viprs.1` is published, with all five archives on it, and the table below is that release. `acadsharp-latest` points at it. The earlier build, [`acadsharp-3.7.1-viprs.3`](https://github.com/libviprs/libviprs-dep/releases/tag/acadsharp-3.7.1-viprs.3), stays up unchanged. Check the digest before you unpack one: `shasum -a 256 <file>`, or `sha256sum` on Linux.
 `tests/test_release_workflow.py` holds the two halves together, so a download
 link with no digest beside it fails, and so does a digest with nothing saying
 what it hashed. `viprs.2` was a revision of this tree that was never tagged:
@@ -39,11 +35,11 @@ the C recipe, which was measured; the cargo recipe is not usable there yet, and
 
 | archive | target | static_certified | sha256 |
 | --- | --- | --- | --- |
-| [`acadsharp-linux-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.3/acadsharp-linux-x64.tgz) | `x86_64-unknown-linux-gnu` | true | `cca6400fe2a2ec4b2ae55b11a0f5a37e6d3fde2861978444f4d4f64529c5ae6c` |
-| [`acadsharp-linux-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.3/acadsharp-linux-arm64.tgz) | `aarch64-unknown-linux-gnu` | true | `0d9109b8e60c8a3f03585d6f9a567c89ac5507f824506d77af47bc3a52e20190` |
-| [`acadsharp-musl-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.3/acadsharp-musl-x64.tgz) | `x86_64-unknown-linux-musl` | true | `eb101c336f4991ca03c64233be4fc9df5403960e3c0a9be9f3cc8f40f2d636b3` |
-| [`acadsharp-musl-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.3/acadsharp-musl-arm64.tgz) | `aarch64-unknown-linux-musl` | true | `d5ef11d165db41464636ee6237451b264b8817acb8cc0ecbe9ecb347c329609e` |
-| [`acadsharp-mac-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.7.1-viprs.3/acadsharp-mac-arm64.tgz) | `aarch64-apple-darwin` | false | `357ef68673c17c0b2449990dcf31fc5ceddcde6aa63f10ff5343447c9aba2174` |
+| [`acadsharp-linux-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.8.67-viprs.1/acadsharp-linux-x64.tgz) | `x86_64-unknown-linux-gnu` | true | `7b1e041a41f5b2f94d80b8bbec1676cc915604d87fe56be5871cff0539ce6181` |
+| [`acadsharp-linux-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.8.67-viprs.1/acadsharp-linux-arm64.tgz) | `aarch64-unknown-linux-gnu` | true | `29ef08b94943bb68c3b7528519b5d4b5bf3be796d966b06e9a6d41484d2604b3` |
+| [`acadsharp-musl-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.8.67-viprs.1/acadsharp-musl-x64.tgz) | `x86_64-unknown-linux-musl` | true | `e1562dd76aa5018015f4711cabfd23ace4f0ff28600d32dc81fb51d4a8399db6` |
+| [`acadsharp-musl-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.8.67-viprs.1/acadsharp-musl-arm64.tgz) | `aarch64-unknown-linux-musl` | true | `43fec0159b5873406491aacd736df30aa039975b9bc226a2570733cf00a4fbe0` |
+| [`acadsharp-mac-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/acadsharp-3.8.67-viprs.1/acadsharp-mac-arm64.tgz) | `aarch64-apple-darwin` | false | `72b7ba31e8054947199a827a212676718bb3a3f5d8e5e37f1ad7427029b1bbed` |
 
 Five archives, not six: there is no Microsoft-platform artifact here, and the
 mac slice is Apple Silicon only. The Rust triple lives in each archive's

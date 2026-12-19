@@ -16,7 +16,13 @@ Archives are published to a GitHub Release named after the version: `qpdf-<versi
 | `qpdf-linux-arm64.tgz` | Linux, glibc 2.36 or newer, aarch64 |
 | `qpdf-mac-arm64.tgz` | macOS 11 or newer, Apple Silicon (every Mach-O in it, the static libraries included, has a deployment target of 11.0) |
 
-The `qpdf-12.4.3` archives (qpdf 12.4.3 was released upstream on 2026-12-05, source sha256 `c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563`, packaging revision 0) are listed here, with their sizes and digests, once the draft release has been reviewed and published. The 12.4.2 archives stay up unchanged, and the sections below are the 12.4.2 history.
+The `qpdf-12.4.3` archives (qpdf 12.4.3 was released upstream on 2026-12-05, source sha256 `c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563`, packaging revision 0) are published, and these are their sizes and digests, read off the release assets and checked against the downloaded files and their `.sha256` sidecars. The 12.4.2 archives stay up unchanged, and the sections below are the 12.4.2 history.
+
+| Archive | Size (bytes) | sha256 |
+| --- | --- | --- |
+| [`qpdf-linux-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/qpdf-12.4.3/qpdf-linux-x64.tgz) | 4449667 | `0bae279c150324fb0f7f67330573afb0df73924413c581e41d9f88fefb73a0fa` |
+| [`qpdf-linux-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/qpdf-12.4.3/qpdf-linux-arm64.tgz) | 4395387 | `da148e50432855882f721f2d10ee122a023808fa233290ef227c2c9c055ea231` |
+| [`qpdf-mac-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/qpdf-12.4.3/qpdf-mac-arm64.tgz) | 3610152 | `0517736880d486e019de2f290aa3eeaa9be62662c7186680322a2779caa80e76` |
 
 The `qpdf-12.4.2` archives (published 2026-11-25 and left up unchanged). Their mac archive links a libjpeg built for a newer macOS than the README promises (#171), so use the `qpdf-12.4.2-viprs.1` archives below instead:
 

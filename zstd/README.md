@@ -1,6 +1,6 @@
 # zstd
 
-Pre-compiled [zstd](https://github.com/facebook/zstd) libraries for [libviprs](https://github.com/libviprs/libviprs). Built from source here and published as GitHub Releases on this repo. `zstd-1.5.7` is published; `zstd-1.6.0` is not yet, so see [Download](#download).
+Pre-compiled [zstd](https://github.com/facebook/zstd) libraries for [libviprs](https://github.com/libviprs/libviprs). Built from source here and published as GitHub Releases on this repo. `zstd-1.5.7` and `zstd-1.6.0` are both published, see [Download](#download).
 
 zstd is the compression codec behind libviprs' packfile support. Today `libviprs --features packfile` pulls in `zip` → `zstd` → `zstd-safe` → `zstd-sys`, and `zstd-sys`' build script compiles 216 vendored C files on every clean build. `zstd-sys` already knows how to link a prebuilt library instead (it has a `pkg-config` feature and honours `ZSTD_SYS_USE_PKG_CONFIG`), so publishing the library here removes that compile without forking anything.
 
@@ -18,7 +18,16 @@ We build it here rather than trusting a distro package to:
 
 ## Download
 
-**No archives are published yet for `zstd-1.6.0`.** There is no `zstd-1.6.0` release on this repo, so there is no URL to hand you for it. The previous version, `zstd-1.5.7`, is live with all six archives on its [release page](https://github.com/libviprs/libviprs-dep/releases/tag/zstd-1.5.7). For 1.6.0, build them yourself with [Building from source](#building-from-source), or cut the release with [Publishing](#publishing). The rows for the six URLs and their sha256s follow once that release is published and its archives are checked.
+`zstd-1.6.0` is published, with all six archives on its [release page](https://github.com/libviprs/libviprs-dep/releases/tag/zstd-1.6.0). The sizes and sha256s below are the ones the release assets report, and each matches the downloaded file. The previous version, `zstd-1.5.7`, stays up on its [release page](https://github.com/libviprs/libviprs-dep/releases/tag/zstd-1.5.7).
+
+| Archive | Size (bytes) | sha256 |
+| --- | --- | --- |
+| [`zstd-linux-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/zstd-1.6.0/zstd-linux-x64.tgz) | 800511 | `0a95c9251c3a9dfd5068a296d48bea9573121de9e6e215c91191438a50837af4` |
+| [`zstd-linux-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/zstd-1.6.0/zstd-linux-arm64.tgz) | 756293 | `6ea98ae960b7c0a674702b6875eac561397d99e8b3b794d68f8bbed4e3dd4e2b` |
+| [`zstd-musl-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/zstd-1.6.0/zstd-musl-x64.tgz) | 824779 | `876fb9f7a731d16d576701feb1c1e93cac6743f91776cad96b6cf1d1d4d5b56b` |
+| [`zstd-musl-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/zstd-1.6.0/zstd-musl-arm64.tgz) | 789923 | `c81d9741a4643d918570830d4aeece0ab7f9fb300a960f7b01cd77929d703a4a` |
+| [`zstd-mac-arm64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/zstd-1.6.0/zstd-mac-arm64.tgz) | 580054 | `533f3f761aedab870e0053d4d3118f3be267954e554ca1caa6cfd9614a47d44a` |
+| [`zstd-mac-x64.tgz`](https://github.com/libviprs/libviprs-dep/releases/download/zstd-1.6.0/zstd-mac-x64.tgz) | 703149 | `5cc14873bfcfa4c0e6148648af9f629f5d82b049e9b8951812b57fd4687f6080` |
 
 The six archives the build produces, which is what a release carries:
 

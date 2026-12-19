@@ -90,7 +90,7 @@ initialiser the link is clean and the binary aborts on the first call.
 
 qpdf's matrix is `qpdf-linux-x64.tgz`, `qpdf-linux-arm64.tgz` and `qpdf-mac-arm64.tgz`, built the zstd way (a container per Linux architecture, the Mac slice on a macOS host) and published by `.github/workflows/release-qpdf.yml`.
 
-See [`pdfium/README.md`](pdfium/README.md#download) for direct download URLs and consumption examples. [`zstd/README.md`](zstd/README.md#download) covers the zstd archives (`zstd-1.5.7` is published, `zstd-1.6.0` is not yet).
+See [`pdfium/README.md`](pdfium/README.md#download) for direct download URLs and consumption examples. [`zstd/README.md`](zstd/README.md#download) covers the zstd archives (`zstd-1.5.7` and `zstd-1.6.0` are published).
 
 ## Quickstart
 
@@ -159,7 +159,7 @@ zstd cuts its releases through `.github/workflows/release-zstd.yml`, which fires
 3. Four `ubuntu-latest` jobs build `{linux, musl} × {amd64, arm64}` (the arm64 pair under QEMU, since each cell builds in a container of the target architecture) and two `macos-15` jobs build the mac slices natively.
 4. Each job runs `zstd/scripts/verify_archive.sh` over its archive and only then uploads it with `gh release upload --clobber`. `--upload` is never passed to the driver in CI, because that would publish before the verifier ran.
 
-`zstd-1.5.7` is published. There is no `zstd-1.6.0` release yet, and `zstd/README.md` says so. Merging the bump into `release` is a push, so it cuts `zstd-1.6.0`, and `create-release` publishes the release at once, so it is public as soon as the push lands.
+`zstd-1.5.7` and `zstd-1.6.0` are published. Merging a bump into `release` is a push, so it cuts the matching `zstd-<VERSION>` release, and `create-release` publishes it at once, so it is public as soon as the push lands.
 
 acadsharp cuts its releases through `.github/workflows/release-acadsharp.yml`, on the same push to
 `release` and on manual dispatch, with a `version` input that overrides `acadsharp/VERSION` for a

@@ -115,19 +115,19 @@ class TestDocs:
 
     def test_readme_says_which_archives_exist(self):
         readme = " ".join(read(ACAD_DIR, "README.md").split())
-        assert "`acadsharp-3.8.67-viprs.1` is not cut yet" in readme
+        assert "`acadsharp-3.8.67-viprs.1` is published" in readme
         assert "`acadsharp-3.7.1-viprs.3`" in readme
-        assert "the five archives below are that earlier build" in readme
+        assert "stays up unchanged" in readme
 
-    def test_readme_does_not_link_archives_that_do_not_exist(self):
+    def test_readme_links_the_archives_of_the_published_release(self):
         readme = read(ACAD_DIR, "README.md")
-        assert "releases/download/acadsharp-3.8.67-viprs.1" not in readme
-        assert "releases/tag/acadsharp-3.8.67-viprs.1" not in readme
+        assert readme.count("releases/download/acadsharp-3.8.67-viprs.1/") == 5
+        assert "releases/download/acadsharp-3.7.1-viprs.3" not in readme
 
-    def test_manual_says_the_next_revision_is_committed_not_cut(self):
-        manual = read(REPO_DIR, "MANUAL.md")
-        assert "`acadsharp-3.8.67-viprs.1` is committed and not cut" in manual
-        assert "`acadsharp-3.7.1-viprs.3` is cut" in manual
+    def test_manual_says_the_revision_is_cut(self):
+        manual = " ".join(read(REPO_DIR, "MANUAL.md").split())
+        assert "`acadsharp-3.8.67-viprs.1` is cut" in manual
+        assert "is committed and not cut" not in manual
 
     def test_docs_say_the_release_is_published_live_and_not_as_a_draft(self):
         readme = " ".join(read(ACAD_DIR, "README.md").split())
