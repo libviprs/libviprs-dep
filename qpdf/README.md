@@ -4,7 +4,7 @@
 
 ## Version
 
-`qpdf/VERSION` is the single source of truth (currently 12.4.2), and `qpdf/REVISION` counts packaging revisions of that version (currently 1). When you bump `VERSION`, reset `REVISION` to 0 in the same commit, otherwise the new version's first release goes out as `qpdf-<version>-viprs.1`. The release workflow refuses a `workflow_dispatch` version override that differs from `VERSION` while `REVISION` is not 0. `build_qpdf.py` refuses a version that has no entry in `SOURCE_SHA256`, so a bump without a pinned upstream digest fails before anything is downloaded.
+`qpdf/VERSION` is the single source of truth (currently 12.4.3), and `qpdf/REVISION` counts packaging revisions of that version (currently 0). When you bump `VERSION`, reset `REVISION` to 0 in the same commit, otherwise the new version's first release goes out as `qpdf-<version>-viprs.1`. The release workflow refuses a `workflow_dispatch` version override that differs from `VERSION` while `REVISION` is not 0. `build_qpdf.py` refuses a version that has no entry in `SOURCE_SHA256`, so a bump without a pinned upstream digest fails before anything is downloaded.
 
 ## Download
 
@@ -15,6 +15,8 @@ Archives are published to a GitHub Release named after the version: `qpdf-<versi
 | `qpdf-linux-x64.tgz` | Linux, glibc 2.36 or newer, x86_64 |
 | `qpdf-linux-arm64.tgz` | Linux, glibc 2.36 or newer, aarch64 |
 | `qpdf-mac-arm64.tgz` | macOS 11 or newer, Apple Silicon (every Mach-O in it, the static libraries included, has a deployment target of 11.0) |
+
+The `qpdf-12.4.3` archives (qpdf 12.4.3 was released upstream on 2026-12-05, source sha256 `c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563`, packaging revision 0) are listed here, with their sizes and digests, once the draft release has been reviewed and published. The 12.4.2 archives stay up unchanged, and the sections below are the 12.4.2 history.
 
 The `qpdf-12.4.2` archives (published 2026-11-25 and left up unchanged). Their mac archive links a libjpeg built for a newer macOS than the README promises (#171), so use the `qpdf-12.4.2-viprs.1` archives below instead:
 
