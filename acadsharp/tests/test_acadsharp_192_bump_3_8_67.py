@@ -128,3 +128,11 @@ class TestDocs:
         manual = read(REPO_DIR, "MANUAL.md")
         assert "`acadsharp-3.8.67-viprs.1` is committed and not cut" in manual
         assert "`acadsharp-3.7.1-viprs.3` is cut" in manual
+
+    def test_docs_say_the_release_is_published_live_and_not_as_a_draft(self):
+        readme = " ".join(read(ACAD_DIR, "README.md").split())
+        manual = " ".join(read(REPO_DIR, "MANUAL.md").split())
+        assert "it is not a draft" in readme
+        assert "not a draft (no `--draft`, so it is live at once)" in manual
+        workflow = read(REPO_DIR, ".github", "workflows", "release-acadsharp.yml")
+        assert "--draft" not in workflow

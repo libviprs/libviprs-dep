@@ -75,7 +75,6 @@ SOURCE_URL = "https://github.com/DomCR/ACadSharp/archive/refs/tags/v{version}.ta
 # caveat ADR 0001 records: this is a *generated* tarball, and GitHub does
 # not promise those are reproducible byte for byte forever.
 SOURCE_SHA256 = {
-    "3.7.1": "0c6b9de91b4f41f355b8caa665bb9904be627a9288fefc6716de8a204a7847a7",
     "3.8.67": "66bae81c105a0df20687b8e98bc5854e5a182004626c7bd13a0b279deb1c54cb",
 }
 
@@ -83,7 +82,6 @@ SOURCE_SHA256 = {
 # LINKINFO field, so this is not decoration: a version with no commit
 # here cannot produce a complete manifest.
 SOURCE_COMMIT = {
-    "3.7.1": "d7dc111023477d8a9fffc2153139459c95b4f345",
     "3.8.67": "53abe12d6cea66b2eacab89eaf5da79cc68ef148",
 }
 

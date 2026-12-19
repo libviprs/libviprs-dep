@@ -141,7 +141,9 @@ or that records none at all. A refused archive is named in the notes, taken
 off the release, and fails the run. A release whose assets disagree with its
 own tag is worse than one that fails, because it looks right.
 
-The release is not marked a pre-release. `build_acadsharp.upload_release()`
+The release is not marked a pre-release and it is not a draft: `create-release`
+runs `gh release create` with neither `--prerelease` nor `--draft`, so it is
+live the moment that job finishes and nobody publishes it afterwards. `build_acadsharp.upload_release()`
 creates a plain release for the same tag, so marking it here would make the
 kind of release depend on whether a laptop or CI cut it, and a pre-release is
 never "latest".

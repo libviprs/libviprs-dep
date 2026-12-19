@@ -507,7 +507,7 @@ dependency's flake should not colour another's release run red.
   those three kinds dies in this one job rather than on five claimed
   runners.
 - `create-release` creates `acadsharp-<VERSION>`, not marked as a
-  pre-release, so `gh release view` without a tag still resolves it the
+  pre-release and not a draft (no `--draft`, so it is live at once), so `gh release view` without a tag still resolves it the
   way it does for pdfium and zstd. It carries
   a notes preamble generated from `acadsharp/VERSION`,
   `acadsharp/native/global.json`, `acadsharp/include/viprs_acadsharp.h`
