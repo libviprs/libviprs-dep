@@ -23,7 +23,7 @@ Requirements:
 
 Usage:
     python3 qpdf/build_qpdf.py                        # linux amd64 + arm64, version in qpdf/VERSION
-    python3 qpdf/build_qpdf.py 12.4.2                 # explicit version
+    python3 qpdf/build_qpdf.py 12.4.3                 # explicit version
     python3 qpdf/build_qpdf.py --arch arm64           # arm64 only
     python3 qpdf/build_qpdf.py --platform mac         # native macOS arm64 build
     python3 qpdf/build_qpdf.py --parallel             # fan out every combo at once
@@ -82,6 +82,7 @@ SOURCE_URL = "https://github.com/qpdf/qpdf/releases/download/v{version}/qpdf-{ve
 # without a matching entry here is a hard error, not an unverified download.
 SOURCE_SHA256 = {
     "12.4.2": "8a58af5b6141319287c1883bec8bd1bd545b7567b7fc5e6ce5d25a1c85f36397",
+    "12.4.3": "c65364f01a47bdbbe3347288fcb47974138192b780827ef815fc677429733563",
 }
 
 MAC_DEPLOYMENT_TARGET = "11.0"
@@ -103,7 +104,7 @@ JPEG_LINUX_PREFIX = "/opt/jpeg"
 def read_revision(path=REVISION_FILE):
     """Return the packaging revision from `qpdf/REVISION`.
 
-    0 is the original tag (`qpdf-12.4.2`). Corrected bytes for the same qpdf
+    0 is the original tag (`qpdf-12.4.3`). Corrected bytes for the same qpdf
     version go out under `qpdf-<version>-viprs.<n>`, the way acadsharp does it,
     so a tag that was published once is never given different contents.
     """
@@ -1175,7 +1176,7 @@ def main():
         "version",
         nargs="?",
         default=None,
-        help="qpdf version to build (e.g. 12.4.2). Defaults to the contents of qpdf/VERSION.",
+        help="qpdf version to build (e.g. 12.4.3). Defaults to the contents of qpdf/VERSION.",
     )
     parser.add_argument(
         "--arch",
