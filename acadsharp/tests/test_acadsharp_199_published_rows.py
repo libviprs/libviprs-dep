@@ -43,7 +43,7 @@ def rows():
 
 
 def test_version_file_names_the_tag_the_table_links():
-    assert read("acadsharp", "VERSION").strip() == TAG[len("acadsharp-"):]
+    assert read("acadsharp", "VERSION").strip() == TAG[len("acadsharp-") :]
 
 
 def test_table_links_the_current_release_for_every_archive():

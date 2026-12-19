@@ -101,14 +101,14 @@ Every linux cell builds in a container of its own architecture (arm64 under QEMU
 
 ## The qpdf-latest alias
 
-`qpdf-latest` is a floating release that holds copies of the `.tgz` archives and their `.sha256` sidecars of the newest qpdf release that published every linux cell. It exists so a consumer tracking the edge has one URL. Pin a build to the versioned tag (`qpdf-12.4.2-viprs.1`), never to `qpdf-latest`, which moves.
+`qpdf-latest` is a floating release that holds copies of the `.tgz` archives and their `.sha256` sidecars of the newest qpdf release that published every linux cell. It exists so a consumer tracking the edge has one URL. Pin a build to the versioned tag (`qpdf-12.4.3`), never to `qpdf-latest`, which moves.
 
 It does not exist until the first revision is published, and it is moved last, after the versioned release is public and its digests are read back. `.github/workflows/release-qpdf.yml` does that through `tools/publish_latest_tag.sh qpdf <tag> 'qpdf-*.tgz*'` (the trailing star is what carries the sidecars along). Done by hand it is the same steps, with `--latest=false` on the create so the repository's "Latest" badge stays on `pdfium-latest`:
 
 ```bash
-gh release download qpdf-12.4.2-viprs.1 -R libviprs/libviprs-dep --dir latest --pattern 'qpdf-*.tgz*'
+gh release download qpdf-12.4.3 -R libviprs/libviprs-dep --dir latest --pattern 'qpdf-*.tgz*'
 gh release create qpdf-latest -R libviprs/libviprs-dep --target <commit> --latest=false \
-  --title 'qpdf (edge, moves)' --notes 'Floating pointer to qpdf-12.4.2-viprs.1. Do not pin to this tag.' latest/*
+  --title 'qpdf (edge, moves)' --notes 'Floating pointer to qpdf-12.4.3. Do not pin to this tag.' latest/*
 ```
 
 Moving it later means deleting the old `qpdf-latest` release and creating it again, which is what the script does.
