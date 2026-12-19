@@ -22,7 +22,7 @@ Requirements:
 
 Usage:
     python3 zstd/build_zstd.py                        # default matrix, version from zstd/VERSION
-    python3 zstd/build_zstd.py 1.5.7                  # explicit version
+    python3 zstd/build_zstd.py 1.6.0                  # explicit version
     python3 zstd/build_zstd.py --platform musl        # musl only, both arches
     python3 zstd/build_zstd.py --arch arm64           # arm64 only, both platforms
     python3 zstd/build_zstd.py --platform mac         # native macOS build (needs a mac host)
@@ -96,6 +96,7 @@ SOURCE_URL = "https://github.com/facebook/zstd/releases/download/v{version}/zstd
 # the build if the two ever drift apart.
 SOURCE_SHA256 = {
     "1.5.7": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3",
+    "1.6.0": "2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8",
 }
 
 # Oldest macOS the dylib is allowed to require. 11.0 is the first
@@ -595,7 +596,6 @@ def staging_dir_name(plat, arch):
 
 
 def release_tag(version):
-    """Release tag derived from the version: zstd-1.5.7"""
     return f"zstd-{version}"
 
 
@@ -982,7 +982,7 @@ def main():
         "version",
         nargs="?",
         default=None,
-        help="zstd version to build (e.g. 1.5.7). Defaults to the contents of zstd/VERSION.",
+        help="zstd version to build (e.g. 1.6.0). Defaults to the contents of zstd/VERSION.",
     )
     parser.add_argument(
         "--arch",
