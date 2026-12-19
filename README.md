@@ -159,7 +159,7 @@ zstd cuts its releases through `.github/workflows/release-zstd.yml`, which fires
 3. Four `ubuntu-latest` jobs build `{linux, musl} × {amd64, arm64}` (the arm64 pair under QEMU, since each cell builds in a container of the target architecture) and two `macos-15` jobs build the mac slices natively.
 4. Each job runs `zstd/scripts/verify_archive.sh` over its archive and only then uploads it with `gh release upload --clobber`. `--upload` is never passed to the driver in CI, because that would publish before the verifier ran.
 
-Nothing has been published from it yet: there is no `zstd-1.5.7` release, and `zstd/README.md` says so rather than linking one. The first publish of a version that is already committed changes no file, so cut it with `workflow_dispatch` rather than by pushing.
+Nothing has been published from it yet: there is no `zstd-1.6.0` release, and `zstd/README.md` says so rather than linking one. The first publish of a version that is already committed changes no file, so cut it with `workflow_dispatch` rather than by pushing.
 
 acadsharp cuts its releases through `.github/workflows/release-acadsharp.yml`, on the same push to
 `release` and on manual dispatch, with a `version` input that overrides `acadsharp/VERSION` for a
